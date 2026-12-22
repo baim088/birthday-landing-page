@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Selamat Ulang Tahun, Kamu!</title>
+    <meta
+      name="description"
+      content="Halaman perayaan ulang tahun spesial penuh kenangan untuk orang spesial."
+    />
+
+    <!-- Google Fonts: Fraunces, Caveat, DM Sans, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <main id="app">
+      <!-- 01 • Birthday Wall (Halaman Utama) -->
+      <section
+        class="birthday-section section-birthday-wall view-section is-active"
+        id="birthday-wall"
+        data-view="birthday-wall"
+        aria-labelledby="hero-title"
+      >
+        <div class="section-inner">
+          <p class="section-eyebrow reveal-hero" data-config="hero.eyebrow">SPECIAL DAY</p>
+          <h1 class="hero-title reveal-hero reveal-hero--delay-1" id="hero-title" data-config="hero.title">
+            Selamat Ulang Tahun, Kamu!
+          </h1>
+          <p class="hero-subtitle reveal-hero reveal-hero--delay-2" data-config="hero.subtitle">
+            Semoga harimu penuh hal baik
+          </p>
+
+          <!-- Pinned Photo Wall + Transparent Hero Cutout -->
+          <div class="pinned-photo-wall reveal-hero reveal-hero--delay-3" id="pinned-photo-wall"></div>
+
+          <!-- MusicPill Glass Player -->
+          <div class="music-pill-slot reveal-hero reveal-hero--delay-4" id="music-pill-slot"></div>
+
+          <!-- Single Action Button ke Section Berikutnya -->
+          <div class="hero-nav-block reveal-hero reveal-hero--delay-4">
+            <button
+              type="button"
+              class="hero-next-btn"
+              id="hero-next-btn"
+              data-nav-target="scrapbook"
+              data-config="hero.nextButtonLabel"
+            >
+              Lanjut →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 • The Scrapbook (01 / MEMORIES) -->
+      <section
+        class="birthday-section section-scrapbook view-section"
+        id="scrapbook"
+        data-view="scrapbook"
+        aria-labelledby="scrapbook-title"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="view-topbar">
+            <button
+              type="button"
+              class="view-nav-btn view-nav-btn--icon"
+              data-nav-target="birthday-wall"
+              aria-label="Kembali"
+            >
+              ←
+            </button>
+            <button type="button" class="view-nav-btn view-nav-btn--primary" data-nav-target="flip-cards">
+              Lanjut →
+            </button>
+          </div>
+          <p class="section-eyebrow" data-config="scrapbook.eyebrow">01 / MEMORIES</p>
+          <h2 class="section-heading scrapbook-heading" id="scrapbook-title" data-config="scrapbook.title">
+            Hari yang spesial
+          </h2>
+          <p class="section-instruction" data-config="scrapbook.instruction">
+            Geser foto-fotonya.
+          </p>
+
+          <!-- Draggable Scrapbook Stage -->
+          <div class="scrapbook-stage" id="scrapbook-stage">
+            <p class="scrapbook-hidden-message" data-config="scrapbook.hiddenMessage">
+              Terima kasih sudah selalu ada di ceritaku.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 • Turn a Memory (02 / WISHES) -->
+      <section
+        class="birthday-section section-flip-cards view-section"
+        id="flip-cards"
+        data-view="flip-cards"
+        aria-labelledby="flip-title"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="view-topbar">
+            <button
+              type="button"
+              class="view-nav-btn view-nav-btn--icon"
+              data-nav-target="scrapbook"
+              aria-label="Kembali"
+            >
+              ←
+            </button>
+            <button type="button" class="view-nav-btn view-nav-btn--primary" data-nav-target="birthday-letter">
+              Lanjut →
+            </button>
+          </div>
+          <p class="section-eyebrow" data-config="flipCards.eyebrow">02 / WISHES</p>
+          <h2 class="section-heading flip-heading" id="flip-title" data-config="flipCards.title">
+            Doa buat kamu
+          </h2>
+          <p class="section-instruction" data-config="flipCards.instruction">
+            Ketuk kartunya.
+          </p>
+
+          <!-- Phase 4 Slot: 3D Flip Memory Grid -->
+          <div class="flip-cards-grid" id="flip-cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- 04 • A Birthday Letter (03 / LETTER) -->
+      <section
+        class="birthday-section section-letter view-section"
+        id="birthday-letter"
+        data-view="birthday-letter"
+        aria-labelledby="letter-eyebrow"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="view-topbar">
+            <button
+              type="button"
+              class="view-nav-btn view-nav-btn--icon"
+              data-nav-target="flip-cards"
+              aria-label="Kembali"
+            >
+              ←
+            </button>
+            <button type="button" class="view-nav-btn view-nav-btn--primary" data-nav-target="twilight-finale">
+              Lanjut →
+            </button>
+          </div>
+          <p class="section-eyebrow" id="letter-eyebrow" data-config="letter.eyebrow">03 / LETTER</p>
+
+          <!-- Amplop Tertutup (Opsi 1) -->
+          <div class="letter-envelope-stage" id="letter-envelope-stage">
+            <button
+              type="button"
+              class="envelope-btn"
+              id="envelope-btn"
+              aria-label="Ketuk amplop untuk membuka surat"
+            >
+              <div class="envelope" aria-hidden="true">
+                <div class="envelope__back"></div>
+                <div class="envelope__sheet">
+                  <span class="envelope__sheet-line"></span>
+                  <span class="envelope__sheet-line envelope__sheet-line--short"></span>
+                </div>
+                <div class="envelope__front">
+                  <span class="envelope__fold envelope__fold--left"></span>
+                  <span class="envelope__fold envelope__fold--right"></span>
+                  <span class="envelope__fold envelope__fold--bottom"></span>
+                </div>
+                <div class="envelope__flap"></div>
+                <div class="envelope__seal">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#9B4D96" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </div>
+                <span class="envelope__to" data-config="letter.envelopeLabel">Untuk Kamu</span>
+              </div>
+            </button>
+            <p class="section-instruction envelope-hint">Ketuk amplop untuk membuka</p>
+          </div>
+
+          <!-- Lembaran Surat Terbuka -->
+          <article class="letter-paper" id="letter-paper" hidden>
+            <p class="letter-greeting" data-config="letter.greeting">Untuk Kamu,</p>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-footer-row">
+              <p class="letter-signoff" data-config="letter.signOff">Dari seseorang,</p>
+              <button type="button" class="letter-close-btn" id="letter-close-btn">
+                ↺ Lipat amplop
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 05 • Twilight Finale (04 / FINALE) -->
+      <section
+        class="birthday-section section-finale view-section"
+        id="twilight-finale"
+        data-view="twilight-finale"
+        aria-labelledby="finale-title"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="view-topbar view-topbar--dark">
+            <button
+              type="button"
+              class="view-nav-btn view-nav-btn--icon view-nav-btn--dark"
+              data-nav-target="birthday-letter"
+              aria-label="Kembali"
+            >
+              ←
+            </button>
+          </div>
+          <p class="section-eyebrow" data-config="finale.eyebrow">04 / FINALE</p>
+          <h2 class="section-heading" id="finale-title" data-config="finale.title">
+            Satu lagi buat kamu
+          </h2>
+        </div>
+
+        <!-- Phase 4 Slot: Full-bleed Hanging Clothesline Marquee -->
+        <div class="hanging-wall" id="hanging-wall"></div>
+
+        <div class="section-inner finale-closing">
+          <p class="finale-closing-note" data-config="finale.closingNote">
+            Semoga semua hal baik selalu menyertaimu!
+          </p>
+          <button
+            type="button"
+            class="btn-back-to-top"
+            id="btn-back-to-top"
+            data-nav-target="birthday-wall"
+            data-config="finale.backToTopLabel"
+          >
+            ← Beranda
+          </button>
+          <footer class="site-footer">
+            <p class="footer-credit" data-config="meta.footerCredit">UNTUKMU • HARI SPESIAL</p>
+            <button
+              type="button"
+              class="secret-trigger-link"
+              id="secret-trigger-btn"
+              data-nav-target="secret-vault"
+              data-config="secret.triggerLabel"
+            >
+              jangan diklik 🤫
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- 06 • Bonus Secret Vault (Easter Egg Aib — Foto Saja) -->
+      <section
+        class="birthday-section section-secret view-section"
+        id="secret-vault"
+        data-view="secret-vault"
+        aria-labelledby="secret-title"
+        hidden
+      >
+        <div class="section-inner">
+          <div class="view-topbar">
+            <button
+              type="button"
+              class="view-nav-btn view-nav-btn--icon"
+              data-nav-target="twilight-finale"
+              aria-label="Kembali"
+            >
+              ←
+            </button>
+          </div>
+          <p class="section-eyebrow" data-config="secret.eyebrow">BONUS / TOP SECRET</p>
+          <h2 class="section-heading secret-heading" id="secret-title" data-config="secret.title">
+            Ketauan kepo 🤭
+          </h2>
+          <p class="section-instruction" data-config="secret.subtitle">
+            Arsip yang sebenernya nggak perlu dibuka.
+          </p>
+
+          <div class="secret-grid" id="secret-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Mini Music Pill (tampil saat membuka section lain agar lagu tetap bisa dikontrol) -->
+    <div class="mini-music-pill" id="mini-music-pill" hidden aria-label="Kontrol musik mini">
+      <button type="button" class="mini-music-pill__btn" id="mini-music-play-btn" aria-label="Putar lagu">
+        <svg id="mini-music-play-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </button>
+      <span class="mini-music-pill__label" id="mini-music-label">Happy Birthday — Instrumental</span>
+      <button type="button" class="mini-music-pill__home" data-nav-target="birthday-wall" aria-label="Kembali ke beranda">
+        Beranda
+      </button>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

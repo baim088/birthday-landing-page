@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Design Tokens & CSS Variables — Interactive Birthday Landing Page
+   Referensi: DESIGN.md
+   ========================================================================== */
+
+:root {
+  /* Core Brand & Text Tokens */
+  --color-text-primary: #4B1D52;
+  --color-text-muted: rgba(75, 29, 82, 0.72);
+  --color-accent-rose: #F4B8D4;
+  --color-accent-rose-hover: #EFA3C6;
+  --color-accent-plum: #9B4D96;
+  --color-flip-back: #F3D5EA;
+  --color-music-pill: #5E275F;
+  --color-dark-bg: #22132D;
+  --color-finale-primary: #FFEAF4;
+  --color-finale-secondary: #DFC3F2;
+
+  /* Section Backgrounds & Surfaces */
+  --bg-sec-01: #FDF0F6;
+  --bg-sec-02: #F1E8FB;
+  --bg-sec-03: #FDF0F6;
+  --bg-sec-04: #F6EEFA;
+  --bg-sec-05: #22132D;
+  --surface-paper: #FFFDFB;
+  --surface-tape: rgba(217, 191, 230, 0.72);
+  --surface-clothespin: #C4A484;
+  --color-clothesline: rgba(223, 195, 242, 0.45);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* Shadows & Glassmorphism */
+  --shadow-polaroid: 0 2px 4px rgba(75, 29, 82, 0.08), 0 12px 24px rgba(75, 29, 82, 0.14);
+  --shadow-polaroid-lifted: 0 12px 24px rgba(75, 29, 82, 0.16), 0 24px 44px rgba(75, 29, 82, 0.22);
+  --shadow-flip-card: 0 10px 25px rgba(75, 29, 82, 0.13);
+  --shadow-music-pill: 0 12px 40px rgba(34, 19, 45, 0.28);
+  --shadow-cutout: drop-shadow(0 14px 28px rgba(75, 29, 82, 0.16));
+  --border-music-pill: 1.2px solid rgba(255, 255, 255, 0.30);
+
+  /* Container Widths */
+  --container-hero: 1120px;
+  --container-standard: 1080px;
+  --container-letter: 800px;
+
+  /* Radii */
+  --radius-pill: 32px;
+  --radius-button: 30px;
+  --radius-album: 14px;
+  --radius-card: 6px;
+  --radius-polaroid: 3px;
+
+  /* Motion & Timing */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-progress: cubic-bezier(0.4, 1, 0.7, 1);
+  --duration-entrance: 600ms;
+  --duration-flip: 650ms;
+  --duration-marquee: 64s;
+  --duration-title-marquee: 12s;
+  --duration-float: 5s;
+}

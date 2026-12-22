@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Responsive Breakpoints — Interactive Birthday Landing Page
+   Desktop: >= 1200px | Tablet: 810px - 1199.98px | Mobile: <= 809.98px
+   ========================================================================== */
+
+@media (max-width: 1199.98px) and (min-width: 810px) {
+  .pinned-photo-wall {
+    height: 375px;
+  }
+
+  .hero-cutout-wrap {
+    width: 320px;
+  }
+
+  .wall-polaroid {
+    width: 196px;
+  }
+
+  .wall-polaroid--01 {
+    left: 2%;
+  }
+
+  .wall-polaroid--02 {
+    right: 1%;
+    width: 238px;
+  }
+
+  .wall-polaroid--03 {
+    left: 16%;
+  }
+
+  .peel-sticker {
+    width: 180px;
+    height: 180px;
+  }
+
+  .flip-cards-grid {
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  .flip-card {
+    height: 345px;
+  }
+
+  .secret-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .section-finale {
+    padding: 64px 0 48px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .section-birthday-wall,
+  .section-scrapbook,
+  .section-flip-cards,
+  .section-letter {
+    padding: 48px 24px;
+  }
+
+  .section-finale {
+    padding: 48px 0 40px;
+  }
+
+  .section-instruction {
+    font-size: 22px;
+  }
+
+  .pinned-photo-wall {
+    height: 292px;
+    margin-top: 0;
+    margin-bottom: -14px;
+  }
+
+  .hero-cutout-wrap {
+    width: 248px;
+    z-index: 4;
+  }
+
+  .hero-cutout-img {
+    max-height: 292px;
+  }
+
+  .wall-polaroid--03 {
+    display: none;
+  }
+
+  .wall-polaroid {
+    width: 144px;
+    padding: 7px 7px 11px;
+    gap: 7px;
+  }
+
+  .wall-polaroid--01 {
+    left: -10px;
+    top: 4px;
+    transform: rotate(-12deg);
+  }
+
+  .wall-polaroid--02 {
+    right: -8px;
+    top: 4px;
+    width: 156px;
+    transform: rotate(10deg);
+  }
+
+  .polaroid__tape {
+    width: 48px;
+    height: 16px;
+    top: -7px;
+  }
+
+  .polaroid__caption {
+    font-size: 18px;
+  }
+
+  .music-pill {
+    padding: 16px 18px;
+    border-radius: 26px;
+    gap: 12px;
+    min-height: 112px;
+  }
+
+  .music-pill__cover {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+  }
+
+  .peel-sticker {
+    width: 112px;
+    height: 112px;
+  }
+
+  .peel-sticker--sec1-left {
+    top: 440px;
+    bottom: auto;
+    left: -22px;
+    transform: rotate(-12deg);
+  }
+
+  .peel-sticker--sec1-right {
+    top: 440px;
+    bottom: auto;
+    right: -22px;
+    transform: rotate(14deg);
+  }
+
+  .peel-sticker--sec1-bottom {
+    display: none;
+  }
+
+  .section-scrapbook {
+    padding: 28px 20px 80px;
+  }
+
+  .scrapbook-stage {
+    height: 620px;
+  }
+
+  .scrapbook-polaroid {
+    width: auto;
+    padding: 7px 7px 22px;
+    gap: 0;
+  }
+
+  .scrapbook-polaroid .polaroid__photo img {
+    max-width: 148px;
+    max-height: 165px;
+  }
+
+  .scrapbook-polaroid .polaroid__caption {
+    font-size: 17px;
+  }
+
+  .scrapbook-hidden-message {
+    max-width: 240px;
+    font-size: 32px;
+  }
+
+  .peel-sticker--sec2-left {
+    top: 196px;
+    bottom: auto;
+    left: -24px;
+  }
+
+  .peel-sticker--sec2-right {
+    top: 214px;
+    bottom: auto;
+    right: -24px;
+  }
+
+  .peel-sticker--sec2-bottom {
+    display: none;
+  }
+
+  .section-flip-cards {
+    padding: 28px 20px 92px;
+  }
+
+  .flip-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 316px;
+    gap: 32px;
+    margin-top: 20px;
+  }
+
+  .flip-card {
+    height: 368px;
+  }
+
+  .flip-card__front-caption {
+    font-size: 24px;
+  }
+
+  .flip-card__back-message {
+    font-size: 25px;
+  }
+
+  .peel-sticker--sec3-left {
+    top: 82px;
+    left: -24px;
+  }
+
+  .peel-sticker--sec3-right {
+    top: 82px;
+    right: -24px;
+  }
+
+  .peel-sticker--sec3-bottom {
+    display: none;
+  }
+
+  .section-letter {
+    padding: 28px 20px 96px;
+  }
+
+  .section-letter .section-inner {
+    gap: 20px;
+  }
+
+  .letter-envelope-stage {
+    min-height: 360px;
+  }
+
+  .envelope {
+    width: 296px;
+    height: 198px;
+  }
+
+  .envelope__sheet {
+    top: 38px;
+    height: 142px;
+  }
+
+  .envelope__flap {
+    height: 112px;
+  }
+
+  .envelope__seal {
+    top: 86px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .envelope__to {
+    font-size: 23px;
+    bottom: 14px;
+    left: 18px;
+  }
+
+  .letter-paper {
+    padding: 26px 22px;
+    border-radius: 14px;
+    gap: 18px;
+  }
+
+  .section-finale {
+    padding: 28px 0 92px;
+  }
+
+  .view-topbar--dark {
+    padding: 0 20px;
+  }
+
+  .hanging-wall {
+    height: 256px;
+    margin: 20px 0 14px;
+  }
+
+  .clothesline-set {
+    gap: 28px;
+    padding-right: 28px;
+  }
+
+  .hanging-polaroid {
+    width: auto;
+    padding: 7px 7px 20px;
+  }
+
+  .hanging-polaroid__photo {
+    width: auto;
+    height: 145px;
+  }
+
+  .hanging-polaroid__photo img {
+    max-width: 224px;
+  }
+
+  .finale-closing-note {
+    font-size: 26px;
+  }
+
+  .section-secret {
+    padding: 28px 20px 96px;
+  }
+
+  .secret-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .secret-polaroid {
+    padding: 5px 5px 15px;
+  }
+
+  .secret-polaroid .polaroid__tape {
+    width: 34px;
+    height: 12px;
+    top: -5px;
+  }
+
+  .peel-sticker--sec4-left,
+  .peel-sticker--sec4-right {
+    display: none;
+  }
+
+  .mini-music-pill {
+    right: 12px;
+    bottom: 12px;
+  }
+}

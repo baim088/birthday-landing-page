@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Animations & Keyframes — Interactive Birthday Landing Page
+   ========================================================================== */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCutoutFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes trackTitleMarquee {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  85%,
+  100% {
+    transform: translateX(var(--marquee-offset, -80px));
+  }
+}
+
+@keyframes clotheslineLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gentlePulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Entrance classes */
+.reveal-hero {
+  opacity: 0;
+  animation: heroFadeUp var(--duration-entrance) var(--ease-out-expo) forwards;
+}
+
+.reveal-hero--delay-1 {
+  animation-delay: 80ms;
+}
+
+.reveal-hero--delay-2 {
+  animation-delay: 160ms;
+}
+
+.reveal-hero--delay-3 {
+  animation-delay: 240ms;
+}
+
+.reveal-hero--delay-4 {
+  animation-delay: 320ms;
+}
+
+.hero-cutout-float {
+  animation: heroCutoutFloat var(--duration-float) ease-in-out infinite;
+  will-change: transform;
+}
+
+.scroll-prompt-arrow {
+  display: inline-block;
+  animation: gentlePulse 2.2s ease-in-out infinite;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-hero {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-cutout-float,
+  .scroll-prompt-arrow,
+  .clothesline-track,
+  .music-pill__title-inner.is-scrolling {
+    animation: none !important;
+  }
+
+  .letter-word {
+    opacity: 1 !important;
+  }
+}
