@@ -1,0 +1,861 @@
+/* ==========================================================================
+   Date Invitation Page (/invite) — Reference Pink Card + Paket B + Gaya 1 "21"
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100svh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 86% 18%, rgba(244, 184, 212, 0.56) 0%, transparent 48%),
+    radial-gradient(circle at 20% 88%, rgba(249, 198, 224, 0.58) 0%, transparent 48%),
+    linear-gradient(155deg, #fff6fb 0%, #fdeaf4 52%, #fad9ea 100%);
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+.invite-confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.invite-page {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  padding: 50px 16px 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-topbar {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 25;
+}
+
+.invite-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-button);
+  background: rgba(255, 253, 251, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(232, 93, 156, 0.28);
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(75, 29, 82, 0.08);
+  transition: transform 0.22s var(--ease-out-expo), background-color 0.2s ease;
+}
+
+.invite-back-link:hover {
+  background-color: var(--color-accent-rose);
+  transform: translateY(-1px);
+}
+
+.invite-stage {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.invite-stage[hidden] {
+  display: none !important;
+}
+
+.invite-stage.is-entering {
+  animation: invitePopIn 520ms var(--ease-out-expo) both;
+}
+
+.invite-stage.is-leaving {
+  animation: inviteFadeOut 200ms ease-out forwards;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Stage 1: Playful Yes / No Ask
+   ========================================================================== */
+
+.ask-shell {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.ask-polaroid {
+  position: relative;
+  margin: 0 0 6px;
+  width: 196px;
+  padding: 8px 8px 14px;
+  border-radius: 4px;
+  background-color: var(--surface-paper);
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(-3.5deg);
+  animation: inviteFloat 4.2s ease-in-out infinite;
+}
+
+.ask-polaroid__tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 48px;
+  height: 15px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: rgba(244, 184, 212, 0.72);
+  border-radius: 2px;
+}
+
+.ask-polaroid__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #fce3ee;
+}
+
+.ask-polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+.ask-eyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #c94180;
+}
+
+.ask-title {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', var(--font-display);
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.ask-subtitle {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(21px, 3vw, 26px);
+  color: rgba(75, 29, 82, 0.76);
+  line-height: 1.2;
+}
+
+.ask-arena {
+  position: relative;
+  width: 100%;
+  min-height: 92px;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ask-btn {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.5, 0.64, 1),
+    box-shadow 0.24s ease,
+    background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ask-btn--yes {
+  position: relative;
+  z-index: 4;
+  min-height: 46px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fffafd;
+  background: linear-gradient(135deg, #f26ca8 0%, #df498d 100%);
+  box-shadow: 0 12px 26px rgba(223, 73, 141, 0.34);
+}
+
+.ask-btn--no {
+  position: relative;
+  z-index: 3;
+  min-height: 42px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8b3b6a;
+  background: rgba(255, 253, 251, 0.92);
+  border: 1.5px solid rgba(232, 93, 156, 0.34);
+  box-shadow: 0 6px 14px rgba(75, 29, 82, 0.08);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Stage 2: Reference Pink Ornamental Card + Paket B + Gaya 1 "21"
+   ========================================================================== */
+
+.invite-card {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(246, 198, 222, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 88% 88%, rgba(244, 178, 210, 0.42) 0%, transparent 46%),
+    linear-gradient(168deg, #fffbfd 0%, #fdf2f7 56%, #fce6f1 100%);
+  box-shadow:
+    0 24px 58px rgba(155, 47, 102, 0.16),
+    0 4px 14px rgba(75, 29, 82, 0.07);
+  border: 1px solid rgba(226, 138, 179, 0.32);
+  overflow: visible;
+  padding: 16px;
+}
+
+/* Watercolor corner washes */
+.invite-card__wash {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(26px);
+}
+
+.invite-card__wash--tl {
+  top: -12px;
+  left: -14px;
+  width: 185px;
+  height: 170px;
+  background: radial-gradient(circle, rgba(246, 190, 218, 0.62) 0%, transparent 72%);
+}
+
+.invite-card__wash--tr {
+  top: -14px;
+  right: -12px;
+  width: 165px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(242, 168, 204, 0.56) 0%, transparent 72%);
+}
+
+.invite-card__wash--bl {
+  bottom: -16px;
+  left: -10px;
+  width: 170px;
+  height: 155px;
+  background: radial-gradient(circle, rgba(245, 184, 214, 0.56) 0%, transparent 72%);
+}
+
+.invite-card__wash--br {
+  bottom: -18px;
+  right: -10px;
+  width: 185px;
+  height: 165px;
+  background: radial-gradient(circle, rgba(244, 172, 208, 0.52) 0%, transparent 72%);
+}
+
+/* Delicate watercolor confetti dots scattered along borders */
+.invite-card__speckles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 14px;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(226, 118, 170, 0.34) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 86% 24%, rgba(226, 118, 170, 0.36) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 92% 48%, rgba(235, 152, 192, 0.42) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 8% 74%, rgba(226, 118, 170, 0.34) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 84% 78%, rgba(235, 152, 192, 0.38) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 22% 91%, rgba(226, 118, 170, 0.32) 0 2px, transparent 2.5px);
+}
+
+/* Double Rose-Pink Frame + Exact Stepped Fretwork Corners */
+.invite-card__frame {
+  position: absolute;
+  inset: 14px;
+  border: 1.4px solid rgba(209, 94, 147, 0.55);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.invite-card__frame::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(226, 138, 179, 0.38);
+}
+
+.frame-fret {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+}
+
+.frame-fret--tl { top: -2px; left: -2px; }
+.frame-fret--tr { top: -2px; right: -2px; transform: scaleX(-1); }
+.frame-fret--bl { bottom: -2px; left: -2px; transform: scaleY(-1); }
+.frame-fret--br { bottom: -2px; right: -2px; transform: scale(-1, -1); }
+
+/* Ornamental Edge Ribbons, Watercolor Leaves & Tilted Gift Box */
+.invite-decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.invite-decor--ribbon-tr {
+  top: -12px;
+  right: -12px;
+  width: 118px;
+  height: 114px;
+}
+
+.invite-decor--left-cluster {
+  top: 22%;
+  left: -12px;
+  width: 88px;
+  height: 205px;
+}
+
+.invite-decor--leaves-right {
+  top: 52%;
+  right: -8px;
+  width: 74px;
+  height: 94px;
+}
+
+.invite-decor--gift {
+  left: -14px;
+  bottom: -14px;
+  width: 100px;
+  height: 94px;
+}
+
+/* Gaya 1: Giant "21" Watermark */
+.invite-card__watermark {
+  position: absolute;
+  top: 42%;
+  left: 44%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  font-family: 'Bricolage Grotesque', var(--font-display);
+  font-size: clamp(160px, 32vw, 225px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: rgba(232, 93, 156, 0.08);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.invite-card__content {
+  position: relative;
+  z-index: 5;
+  padding: 18px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.invite-card__emblem {
+  margin-bottom: -2px;
+}
+
+.invite-eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(76%, 260px);
+}
+
+.invite-eyebrow-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(209, 94, 147, 0.5);
+}
+
+.invite-card__eyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: rgba(75, 29, 82, 0.78);
+  white-space: nowrap;
+}
+
+/* Title Hero Row: Paket B Duo-Font Title + Cute Cutout on the Right */
+.invite-title-hero {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.invite-title-hero__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.invite-card__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.invite-card__script {
+  font-family: 'Pacifico', var(--font-hand);
+  font-size: clamp(25px, 4.4vw, 33px);
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 2px 10px 0.28em;
+  margin-bottom: -0.24em;
+  background: linear-gradient(135deg, #e35a99 0%, #b83d82 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.invite-card__highlight {
+  font-family: 'Bricolage Grotesque', var(--font-display);
+  font-size: clamp(30px, 5.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  padding: 0 4px 0.14em;
+  margin-bottom: -0.1em;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #4b1d52 0%, #9b2f6e 55%, #e35a99 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.invite-card__recipient {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #7c3068;
+}
+
+/* Cutout Placed Cleanly to the Right of the Title */
+.invite-card__cutout {
+  position: relative;
+  flex: 0 0 auto;
+  width: 98px;
+  margin-right: -4px;
+  pointer-events: none;
+}
+
+.invite-card__cutout::before {
+  content: '';
+  position: absolute;
+  inset: 14% 6% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 184, 212, 0.62) 0%, transparent 72%);
+  filter: blur(12px);
+  z-index: -1;
+}
+
+.invite-card__cutout img {
+  width: 100%;
+  height: auto;
+  display: block;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+  filter: drop-shadow(0 6px 14px rgba(75, 29, 82, 0.14));
+}
+
+.invite-divider {
+  width: min(72%, 250px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.invite-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(209, 94, 147, 0.52), transparent);
+}
+
+.invite-card__body {
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(75, 29, 82, 0.9);
+}
+
+.invite-card__body p {
+  margin: 0;
+}
+
+/* 3-Column Event Strip */
+.invite-details {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  margin: 2px 0 0;
+  padding: 5px 0;
+}
+
+.invite-detail-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0 6px;
+}
+
+.invite-detail-col + .invite-detail-col::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8%;
+  bottom: 8%;
+  width: 1px;
+  background: rgba(209, 94, 147, 0.42);
+}
+
+.invite-detail-col__icon {
+  margin-bottom: 1px;
+}
+
+.invite-detail-col__label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #b53874;
+}
+
+.invite-detail-col__value {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+}
+
+.invite-maps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(244, 184, 212, 0.48);
+  border: 1px solid rgba(220, 91, 151, 0.38);
+  color: #8f2258;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.invite-maps-btn:hover {
+  background: #f4b8d4;
+  transform: translateY(-1px);
+}
+
+.invite-flourish {
+  margin-top: 2px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Mini Music Pill */
+.mini-music-pill {
+  position: fixed;
+  right: 14px;
+  bottom: 12px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 28px);
+  padding: 7px 11px 7px 7px;
+  border-radius: 999px;
+  background: rgba(94, 39, 95, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 10px 28px rgba(34, 19, 45, 0.28);
+  color: var(--color-finale-primary);
+  font-family: var(--font-ui);
+}
+
+.mini-music-pill[hidden] {
+  display: none !important;
+}
+
+.mini-music-pill__btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-accent-rose);
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.mini-music-pill__label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 234, 244, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 165px;
+}
+
+.mini-music-pill__home {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fffaf1;
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+  flex: none;
+}
+
+/* Keyframes */
+@keyframes invitePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes inviteFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes inviteFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+/* Mobile Tuning — Single-Screen Fit Without Vertical Scroll */
+@media (max-width: 600px) {
+  .invite-page {
+    padding: 46px 14px 66px;
+  }
+
+  .invite-topbar {
+    top: 10px;
+    left: 12px;
+  }
+
+  .invite-back-link {
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+
+  .invite-card {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .invite-card__frame {
+    inset: 9px;
+  }
+
+  .frame-fret {
+    width: 20px;
+    height: 20px;
+  }
+
+  .invite-decor--ribbon-tr {
+    width: 82px;
+    height: 78px;
+    top: -8px;
+    right: -8px;
+  }
+
+  .invite-decor--left-cluster {
+    width: 58px;
+    height: 140px;
+    top: 22%;
+    left: -8px;
+  }
+
+  .invite-decor--leaves-right {
+    width: 52px;
+    height: 66px;
+    top: 52%;
+    right: -5px;
+  }
+
+  .invite-decor--gift {
+    width: 72px;
+    height: 68px;
+    left: -10px;
+    bottom: -10px;
+  }
+
+  .invite-card__content {
+    padding: 14px 12px 22px;
+    gap: 6px;
+  }
+
+  .invite-card__emblem svg {
+    width: 58px;
+    height: 34px;
+  }
+
+  .invite-card__eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.8px;
+  }
+
+  .invite-title-hero {
+    gap: 6px;
+  }
+
+  .invite-card__script {
+    font-size: 20px;
+    line-height: 1.45;
+  }
+
+  .invite-card__highlight {
+    font-size: 26px;
+  }
+
+  .invite-card__recipient {
+    font-size: 8.8px;
+    letter-spacing: 1.1px;
+  }
+
+  .invite-card__cutout {
+    width: 78px;
+    margin-right: 0;
+  }
+
+  .invite-card__body {
+    font-size: 11.2px;
+    line-height: 1.42;
+    gap: 5px;
+    max-width: 280px;
+  }
+
+  /* Keep 3 horizontal columns side-by-side on mobile so card fits in 1 screen */
+  .invite-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px 0;
+    margin: 2px 0 0;
+  }
+
+  .invite-detail-col {
+    padding: 0 3px;
+    gap: 2px;
+  }
+
+  .invite-detail-col__icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .invite-detail-col__label {
+    font-size: 8px;
+    letter-spacing: 0.6px;
+  }
+
+  .invite-detail-col__value {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  .invite-maps-btn {
+    font-size: 9px;
+    padding: 2px 7px;
+    margin-top: 2px;
+  }
+
+  .invite-flourish {
+    margin-top: 1px;
+  }
+
+  .invite-flourish svg {
+    width: 124px;
+    height: 16px;
+  }
+}

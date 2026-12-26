@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Date Invitation</title>
+    <meta
+      name="description"
+      content="Undangan spesial ulang tahun."
+    />
+
+    <!-- Google Fonts: Paket B (Bricolage Grotesque, Pacifico, Plus Jakarta Sans) + Caveat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@500&family=Inter:wght@400;500;600&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/invite.css" />
+  </head>
+  <body>
+    <canvas class="invite-confetti" id="invite-confetti" aria-hidden="true"></canvas>
+
+    <main class="invite-page">
+      <div class="invite-topbar">
+        <a href="index.html#finale" class="invite-back-link" aria-label="Kembali">
+          ← Kembali
+        </a>
+      </div>
+
+      <!-- Stage 1: Playful Yes / No Ask -->
+      <section
+        class="invite-stage invite-stage--ask is-active"
+        id="invite-stage-ask"
+        aria-labelledby="invite-ask-title"
+      >
+        <div class="ask-shell">
+          <figure class="ask-polaroid">
+            <span class="ask-polaroid__tape" aria-hidden="true"></span>
+            <div class="ask-polaroid__photo">
+              <img
+                id="invite-ask-img"
+                src="assets/images/placeholders/photo-01.svg"
+                alt="Foto kenangan"
+                decoding="async"
+              />
+            </div>
+          </figure>
+
+          <p class="ask-eyebrow" id="invite-ask-eyebrow">BIRTHDAY SPECIAL</p>
+          <h1 class="ask-title" id="invite-ask-title">
+            Mau jalan bareng aku nggak?
+          </h1>
+          <p class="ask-subtitle" id="invite-ask-subtitle">
+            janji bakal seru deh, ikut aja duluu 🤭
+          </p>
+
+          <div class="ask-arena" id="invite-arena">
+            <button type="button" class="ask-btn ask-btn--yes" id="invite-yes-btn">
+              Mauuu ❤️
+            </button>
+            <button type="button" class="ask-btn ask-btn--no" id="invite-no-btn">
+              Nggak dulu
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stage 2: Reference Pink Ornamental Invitation Card + Paket B + Gaya 1 -->
+      <section
+        class="invite-stage invite-stage--card"
+        id="invite-stage-card"
+        aria-labelledby="invite-card-title"
+        hidden
+      >
+        <article class="invite-card">
+          <!-- Soft Blush Watercolor Corner Washes & Delicate Rose Speckles -->
+          <span class="invite-card__wash invite-card__wash--tl" aria-hidden="true"></span>
+          <span class="invite-card__wash invite-card__wash--tr" aria-hidden="true"></span>
+          <span class="invite-card__wash invite-card__wash--bl" aria-hidden="true"></span>
+          <span class="invite-card__wash invite-card__wash--br" aria-hidden="true"></span>
+          <span class="invite-card__speckles" aria-hidden="true"></span>
+
+          <!-- Ornamental Double Rose-Pink Frame with Interlocking Fret Corners -->
+          <div class="invite-card__frame" aria-hidden="true">
+            <svg class="frame-fret frame-fret--tl" viewBox="0 0 36 36" fill="none">
+              <path d="M1 35V12H21V21H12V1H35" stroke="#D15E93" stroke-width="1.45"/>
+              <path d="M6 35V17H16V12H6V6H35" stroke="#E28AB3" stroke-width="1"/>
+            </svg>
+            <svg class="frame-fret frame-fret--tr" viewBox="0 0 36 36" fill="none">
+              <path d="M1 35V12H21V21H12V1H35" stroke="#D15E93" stroke-width="1.45"/>
+              <path d="M6 35V17H16V12H6V6H35" stroke="#E28AB3" stroke-width="1"/>
+            </svg>
+            <svg class="frame-fret frame-fret--bl" viewBox="0 0 36 36" fill="none">
+              <path d="M1 35V12H21V21H12V1H35" stroke="#D15E93" stroke-width="1.45"/>
+              <path d="M6 35V17H16V12H6V6H35" stroke="#E28AB3" stroke-width="1"/>
+            </svg>
+            <svg class="frame-fret frame-fret--br" viewBox="0 0 36 36" fill="none">
+              <path d="M1 35V12H21V21H12V1H35" stroke="#D15E93" stroke-width="1.45"/>
+              <path d="M6 35V17H16V12H6V6H35" stroke="#E28AB3" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <!-- Top-Right Layered Glossy Satin Ribbon Curl -->
+          <svg
+            class="invite-decor invite-decor--ribbon-tr"
+            viewBox="0 0 180 175"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="ribbonTRBack" x1="25" y1="8" x2="170" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D45390"/>
+                <stop offset="48%" stop-color="#EA87B6"/>
+                <stop offset="100%" stop-color="#B93977"/>
+              </linearGradient>
+              <linearGradient id="ribbonTRFront" x1="35" y1="0" x2="168" y2="155" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FAD3E6"/>
+                <stop offset="28%" stop-color="#F19EC6"/>
+                <stop offset="56%" stop-color="#E46EA5"/>
+                <stop offset="82%" stop-color="#F9CBE0"/>
+                <stop offset="100%" stop-color="#DC5E98"/>
+              </linearGradient>
+              <filter id="ribbonShadowTR" x="-20%" y="-20%" width="145%" height="145%">
+                <feDropShadow dx="-2" dy="6" stdDeviation="4.5" flood-color="#9B2F66" flood-opacity="0.2"/>
+              </filter>
+            </defs>
+            <g filter="url(#ribbonShadowTR)">
+              <path
+                d="M150 -8 C164 26, 148 74, 114 90 C90 101, 74 88, 78 68 C82 52, 104 44, 134 52 C156 58, 174 72, 186 92 L182 114 C164 90, 142 74, 114 70 C95 68, 92 78, 104 82 C126 84, 140 50, 128 -8 Z"
+                fill="url(#ribbonTRBack)"
+              />
+              <path
+                d="M10 -10 C32 24, 96 14, 138 40 C166 58, 170 96, 140 118 C114 136, 76 122, 74 96 C72 78, 86 68, 104 72 C88 84, 92 104, 114 102 C140 100, 148 72, 122 52 C88 26, 26 32, -8 -4 Z"
+                fill="url(#ribbonTRFront)"
+              />
+              <path
+                d="M116 116 C140 114, 166 130, 184 162 L162 170 C148 140, 128 128, 102 126 Z"
+                fill="url(#ribbonTRFront)"
+              />
+              <path
+                d="M12 -4 C36 22, 98 16, 136 42 C156 56, 162 82, 148 102"
+                stroke="#FFF7FB"
+                stroke-width="2"
+                stroke-linecap="round"
+                opacity="0.72"
+              />
+            </g>
+          </svg>
+
+          <!-- Left Watercolor Botanical Leaves + Cascading Pink Satin Ribbon -->
+          <svg
+            class="invite-decor invite-decor--left-cluster"
+            viewBox="0 0 135 320"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="leafWashA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCE4F0" stop-opacity="0.92"/>
+                <stop offset="65%" stop-color="#F2ADC9" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#DF7DAB" stop-opacity="0.68"/>
+              </linearGradient>
+              <linearGradient id="leafWashB" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F9D0E3" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#E589B5" stop-opacity="0.64"/>
+              </linearGradient>
+              <linearGradient id="ribbonLeftGrad" x1="0" y1="120" x2="72" y2="305" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FAD4E6"/>
+                <stop offset="30%" stop-color="#E168A2"/>
+                <stop offset="58%" stop-color="#F8C7DF"/>
+                <stop offset="82%" stop-color="#D95795"/>
+                <stop offset="100%" stop-color="#F6B9D6"/>
+              </linearGradient>
+              <linearGradient id="ribbonLeftBack" x1="0" y1="130" x2="68" y2="300" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C64785"/>
+                <stop offset="100%" stop-color="#DE6CA3"/>
+              </linearGradient>
+              <filter id="leftClusterShadow" x="-15%" y="-10%" width="140%" height="125%">
+                <feDropShadow dx="2" dy="4" stdDeviation="3.5" flood-color="#9B2F66" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+
+            <g filter="url(#leftClusterShadow)">
+              <path d="M-2 128 C16 86, 40 44, 68 14" stroke="#D972A3" stroke-width="1.4" opacity="0.72"/>
+              <path d="M18 88 C36 80, 56 76, 74 78" stroke="#DE82AE" stroke-width="1.1" opacity="0.55"/>
+              <path d="M36 56 C52 52, 70 46, 84 44" stroke="#DE82AE" stroke-width="1.1" opacity="0.55"/>
+
+              <g transform="translate(64 16) rotate(18)">
+                <path d="M0 0 C12 -9, 26 -6, 36 0 C26 8, 12 9, 0 0 Z" fill="url(#leafWashA)"/>
+                <path d="M2 0 L31 0" stroke="#D972A3" stroke-width="0.7" opacity="0.55"/>
+              </g>
+              <g transform="translate(42 28) rotate(-52)">
+                <path d="M0 0 C11 -8, 24 -6, 32 0 C24 7, 11 8, 0 0 Z" fill="url(#leafWashB)"/>
+                <path d="M2 0 L28 0" stroke="#D972A3" stroke-width="0.7" opacity="0.5"/>
+              </g>
+              <g transform="translate(52 48) rotate(-8)">
+                <path d="M0 0 C13 -10, 29 -7, 38 0 C29 9, 13 10, 0 0 Z" fill="url(#leafWashA)"/>
+                <path d="M2 0 L33 0" stroke="#D972A3" stroke-width="0.7" opacity="0.55"/>
+              </g>
+              <g transform="translate(22 58) rotate(-68)">
+                <path d="M0 0 C12 -9, 27 -7, 36 0 C27 8, 12 9, 0 0 Z" fill="url(#leafWashB)"/>
+                <path d="M2 0 L31 0" stroke="#D972A3" stroke-width="0.7" opacity="0.5"/>
+              </g>
+              <g transform="translate(36 80) rotate(12)">
+                <path d="M0 0 C14 -10, 30 -7, 40 0 C30 9, 14 10, 0 0 Z" fill="url(#leafWashA)"/>
+                <path d="M2 0 L35 0" stroke="#D972A3" stroke-width="0.7" opacity="0.55"/>
+              </g>
+              <g transform="translate(10 92) rotate(-58)">
+                <path d="M0 0 C11 -8, 24 -6, 34 0 C24 7, 11 8, 0 0 Z" fill="url(#leafWashB)"/>
+                <path d="M2 0 L29 0" stroke="#D972A3" stroke-width="0.7" opacity="0.5"/>
+              </g>
+
+              <path
+                d="M-6 132 C30 144, 54 166, 34 190 C16 212, -2 220, 22 246 C44 270, 56 292, 16 314 L-6 306 C28 288, 24 268, 4 248 C-18 226, 2 204, 18 186 C34 168, 18 154, -6 146 Z"
+                fill="url(#ribbonLeftBack)"
+              />
+              <path
+                d="M-8 118 C36 134, 62 158, 40 184 C20 208, 6 222, 34 248 C58 270, 68 292, 24 318 L2 310 C42 288, 34 270, 12 250 C-14 226, 6 202, 24 182 C42 162, 22 146, -8 134 Z"
+                fill="url(#ribbonLeftGrad)"
+              />
+              <path
+                d="M-4 122 C34 136, 56 158, 36 184"
+                stroke="#FFF7FB"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                opacity="0.7"
+              />
+              <path
+                d="M14 236 C44 262, 54 286, 16 312"
+                stroke="#FFF7FB"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                opacity="0.6"
+              />
+            </g>
+          </svg>
+
+          <!-- Right Watercolor Botanical Sprig -->
+          <svg
+            class="invite-decor invite-decor--leaves-right"
+            viewBox="0 0 110 140"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="rightLeafWashA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCE4F0" stop-opacity="0.92"/>
+                <stop offset="65%" stop-color="#F2ADC9" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#DF7DAB" stop-opacity="0.68"/>
+              </linearGradient>
+              <linearGradient id="rightLeafWashB" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#F9D0E3" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#E589B5" stop-opacity="0.64"/>
+              </linearGradient>
+              <filter id="rightLeafShadow" x="-15%" y="-15%" width="135%" height="135%">
+                <feDropShadow dx="-2" dy="4" stdDeviation="3" flood-color="#9B2F66" flood-opacity="0.14"/>
+              </filter>
+            </defs>
+            <g filter="url(#rightLeafShadow)">
+              <path d="M112 126 C84 96, 54 62, 22 24" stroke="#D972A3" stroke-width="1.3" opacity="0.68"/>
+              <path d="M74 86 C56 84, 38 80, 24 72" stroke="#DE82AE" stroke-width="1" opacity="0.52"/>
+              <g transform="translate(24 26) rotate(140)">
+                <path d="M0 0 C11 -8, 25 -6, 33 0 C25 7, 11 8, 0 0 Z" fill="url(#rightLeafWashA)"/>
+                <path d="M2 0 L28 0" stroke="#D972A3" stroke-width="0.65" opacity="0.5"/>
+              </g>
+              <g transform="translate(46 28) rotate(95)">
+                <path d="M0 0 C11 -8, 25 -6, 34 0 C25 7, 11 8, 0 0 Z" fill="url(#rightLeafWashB)"/>
+                <path d="M2 0 L29 0" stroke="#D972A3" stroke-width="0.65" opacity="0.5"/>
+              </g>
+              <g transform="translate(52 54) rotate(168)">
+                <path d="M0 0 C12 -9, 27 -6, 36 0 C27 8, 12 9, 0 0 Z" fill="url(#rightLeafWashA)"/>
+                <path d="M2 0 L31 0" stroke="#D972A3" stroke-width="0.65" opacity="0.5"/>
+              </g>
+              <g transform="translate(76 62) rotate(112)">
+                <path d="M0 0 C11 -8, 24 -6, 32 0 C24 7, 11 8, 0 0 Z" fill="url(#rightLeafWashB)"/>
+                <path d="M2 0 L27 0" stroke="#D972A3" stroke-width="0.65" opacity="0.5"/>
+              </g>
+              <g transform="translate(68 84) rotate(188)">
+                <path d="M0 0 C12 -8, 26 -6, 34 0 C26 7, 12 8, 0 0 Z" fill="url(#rightLeafWashA)"/>
+                <path d="M2 0 L29 0" stroke="#D972A3" stroke-width="0.65" opacity="0.5"/>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Bottom-Left 3D Shaded White Gift Box with Pink Satin Bow -->
+          <svg
+            class="invite-decor invite-decor--gift"
+            viewBox="0 0 140 132"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="giftBodyGrad" x1="20" y1="42" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="65%" stop-color="#FDF4F9"/>
+                <stop offset="100%" stop-color="#F1DCE8"/>
+              </linearGradient>
+              <linearGradient id="giftLidGrad" x1="16" y1="28" x2="114" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#F6E5EF"/>
+              </linearGradient>
+              <linearGradient id="giftRibbonV" x1="56" y1="30" x2="76" y2="114" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F7B2D3"/>
+                <stop offset="35%" stop-color="#E46EA5"/>
+                <stop offset="70%" stop-color="#CF4F8C"/>
+                <stop offset="100%" stop-color="#EC8CB9"/>
+              </linearGradient>
+              <linearGradient id="giftRibbonH" x1="22" y1="62" x2="108" y2="78" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F4A5CA"/>
+                <stop offset="50%" stop-color="#DF639C"/>
+                <stop offset="100%" stop-color="#BA3E7A"/>
+              </linearGradient>
+              <filter id="giftDropShadow" x="-20%" y="-20%" width="145%" height="145%">
+                <feDropShadow dx="4" dy="7" stdDeviation="5.5" flood-color="#8C285B" flood-opacity="0.22"/>
+              </filter>
+            </defs>
+            <g transform="rotate(-17 68 72)" filter="url(#giftDropShadow)">
+              <rect x="22" y="46" width="88" height="66" rx="3" fill="url(#giftBodyGrad)"/>
+              <rect x="22" y="46" width="88" height="8" fill="#8C285B" opacity="0.1"/>
+              <rect x="22" y="69" width="88" height="14" fill="url(#giftRibbonH)"/>
+              <rect x="17" y="31" width="98" height="19" rx="3" fill="url(#giftLidGrad)"/>
+              <rect x="59" y="31" width="14" height="81" fill="url(#giftRibbonV)"/>
+              <line x1="63" y1="32" x2="63" y2="111" stroke="#FFF4FA" stroke-width="1.4" opacity="0.55"/>
+
+              <path d="M66 32 C56 44, 44 56, 36 66 L44 68 C52 58, 60 46, 66 35 Z" fill="#D55794"/>
+              <path d="M66 32 C76 46, 86 58, 96 68 L88 70 C80 60, 72 48, 66 35 Z" fill="#C44684"/>
+
+              <path d="M66 30 C48 10, 28 15, 34 29 C38 38, 56 35, 66 31 Z" fill="#EE83B6" stroke="#CB4D8B" stroke-width="0.9"/>
+              <path d="M66 30 C84 10, 104 15, 98 29 C94 38, 76 35, 66 31 Z" fill="#DF6AA3" stroke="#CB4D8B" stroke-width="0.9"/>
+              <path d="M65 30 C52 17, 38 22, 43 30 C46 35, 58 34, 65 31 Z" fill="#FAD2E5" opacity="0.72"/>
+              <path d="M67 30 C80 17, 94 22, 89 30 C86 35, 74 34, 67 31 Z" fill="#F5B3D3" opacity="0.65"/>
+              <rect x="60" y="25" width="12" height="10" rx="4" fill="#DC5C99" stroke="#BD3F7C" stroke-width="0.9"/>
+              <ellipse cx="64.5" cy="28.5" rx="2.8" ry="1.3" fill="#FFF3F9" opacity="0.65"/>
+            </g>
+          </svg>
+
+          <!-- Gaya 1 Giant "21" Watermark -->
+          <span class="invite-card__watermark" aria-hidden="true">21</span>
+
+          <div class="invite-card__content">
+            <!-- Top Emblem: Double Tilted Outline Hearts + 4-Point Sparkles -->
+            <div class="invite-card__emblem" aria-hidden="true">
+              <svg width="74" height="44" viewBox="0 0 74 44" fill="none">
+                <g transform="rotate(-12 24 27)">
+                  <path
+                    d="M24 34C24 34 15.5 28.4 15.5 22.8C15.5 19.9 17.7 17.8 20.4 17.8C22.1 17.8 23.4 18.7 24 20C24.6 18.7 25.9 17.8 27.6 17.8C30.3 17.8 32.5 19.9 32.5 22.8C32.5 28.4 24 34 24 34Z"
+                    stroke="#DC5B97"
+                    stroke-width="1.65"
+                    stroke-linejoin="round"
+                  />
+                </g>
+                <g transform="rotate(14 48 16)">
+                  <path
+                    d="M48 22C48 22 41.5 17.8 41.5 13.6C41.5 11.4 43.2 9.8 45.2 9.8C46.5 9.8 47.5 10.5 48 11.5C48.5 10.5 49.5 9.8 50.8 9.8C52.8 9.8 54.5 11.4 54.5 13.6C54.5 17.8 48 22 48 22Z"
+                    stroke="#DC5B97"
+                    stroke-width="1.55"
+                    stroke-linejoin="round"
+                  />
+                </g>
+                <path d="M13 13L14.5 17L18.5 18.5L14.5 20L13 24L11.5 20L7.5 18.5L11.5 17L13 13Z" stroke="#E06CA2" stroke-width="1.25" stroke-linejoin="round"/>
+                <path d="M61 20L62.3 23.5L65.8 24.8L62.3 26.1L61 29.6L59.7 26.1L56.2 24.8L59.7 23.5L61 20Z" stroke="#E06CA2" stroke-width="1.25" stroke-linejoin="round"/>
+                <circle cx="34" cy="11" r="1.2" fill="#E488B4"/>
+                <circle cx="55" cy="9" r="1" fill="#E488B4"/>
+              </svg>
+            </div>
+
+            <div class="invite-eyebrow-row">
+              <span class="invite-eyebrow-line" aria-hidden="true"></span>
+              <p class="invite-card__eyebrow" id="invite-card-eyebrow">DATE INVITATION</p>
+              <span class="invite-eyebrow-line" aria-hidden="true"></span>
+            </div>
+
+            <!-- Paket B Title + Placeholder Cutout on the Right of the Title -->
+            <div class="invite-title-hero">
+              <div class="invite-title-hero__text">
+                <h2 class="invite-card__title" id="invite-card-title">
+                  <span class="invite-card__script" id="invite-card-script">Celebrating Your</span>
+                  <span class="invite-card__highlight" id="invite-card-highlight">Special Day</span>
+                </h2>
+                <p class="invite-card__recipient" id="invite-card-recipient">
+                  SPECIAL COFFEE DATE • FOR YOU
+                </p>
+              </div>
+
+              <div class="invite-card__cutout" aria-hidden="true">
+                <img
+                  src="assets/images/placeholders/hero-cutout.svg"
+                  alt=""
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="invite-divider" aria-hidden="true">
+              <span class="invite-divider__line"></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#E05C99">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="invite-divider__line"></span>
+            </div>
+
+            <div class="invite-card__body" id="invite-card-body"></div>
+
+            <div class="invite-divider" aria-hidden="true">
+              <span class="invite-divider__line"></span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#E05C99">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="invite-divider__line"></span>
+            </div>
+
+            <!-- 3-Column Event Strip -->
+            <div class="invite-details">
+              <div class="invite-detail-col">
+                <span class="invite-detail-col__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC5B97" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+                <span class="invite-detail-col__label" id="invite-date-label">SABTU</span>
+                <span class="invite-detail-col__value" id="invite-date-value">28 Des 2026</span>
+              </div>
+
+              <div class="invite-detail-col">
+                <span class="invite-detail-col__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC5B97" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 7 12 12 15.5 14"/>
+                  </svg>
+                </span>
+                <span class="invite-detail-col__label" id="invite-time-label">JAM</span>
+                <span class="invite-detail-col__value" id="invite-time-value">16.00 WIB</span>
+              </div>
+
+              <div class="invite-detail-col">
+                <span class="invite-detail-col__icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC5B97" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <span class="invite-detail-col__label" id="invite-place-label">COFFEE SHOP</span>
+                <span class="invite-detail-col__value" id="invite-place-value">Jakarta Pusat</span>
+                <a
+                  id="invite-maps-link"
+                  class="invite-maps-btn"
+                  href="https://maps.google.com/?q=Jakarta+Pusat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Cek di Maps 📍
+                </a>
+              </div>
+            </div>
+
+            <!-- Symmetrical Ornamental Heart Swirl Flourish -->
+            <div class="invite-flourish" aria-hidden="true">
+              <svg width="164" height="22" viewBox="0 0 164 22" fill="none">
+                <path d="M8 12 C24 6, 38 18, 56 12 C62 10, 66 8, 69 11" stroke="#DA72A3" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M156 12 C140 6, 126 18, 108 12 C102 10, 98 8, 95 11" stroke="#DA72A3" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M82 17.5l-1.2-1.1C76.6 12.6 74 10.2 74 7.3A4.1 4.1 0 0 1 78.1 3.2C79.6 3.2 81 4 82 5.2C83 4 84.4 3.2 85.9 3.2A4.1 4.1 0 0 1 90 7.3C90 10.2 87.4 12.6 83.2 16.4L82 17.5Z" fill="#E05C99"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Floating Mini Music Pill -->
+    <div
+      class="mini-music-pill"
+      id="invite-music-pill"
+      hidden
+      aria-label="Kontrol musik"
+    >
+      <button
+        type="button"
+        class="mini-music-pill__btn"
+        id="invite-music-play-btn"
+        aria-label="Putar lagu"
+      >
+        <svg
+          id="invite-music-play-icon"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </button>
+      <span class="mini-music-pill__label" id="invite-music-label">
+        Happy Birthday — Instrumental
+      </span>
+      <a href="index.html#beranda" class="mini-music-pill__home">
+        Beranda
+      </a>
+    </div>
+
+    <script type="module" src="js/invite.js"></script>
+  </body>
+</html>
