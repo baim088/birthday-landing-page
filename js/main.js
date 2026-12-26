@@ -1,12 +1,15 @@
 /**
  * ==========================================================================
- * Main Entrypoint — Interactive Birthday Landing Page
+ * Main Entrypoint — Interactive Birthday Landing Page Template
  * Menghubungkan config.js, rendering section, animasi, dan interaksi.
  * ==========================================================================
  */
 
-import { SITE_CONFIG } from './config.js';
-import { initScrollLetterReveal, initEntranceAnimations } from './animations.js';
+import { SITE_CONFIG } from "./config.js";
+import {
+  initScrollLetterReveal,
+  initEntranceAnimations,
+} from "./animations.js";
 import {
   initMusicPill,
   initPeelStickers,
@@ -14,7 +17,7 @@ import {
   initFlipCards,
   initViewRouter,
   initInteractions,
-} from './interactions.js';
+} from "./interactions.js";
 
 function createElement(tag, className, attrs = {}) {
   const el = document.createElement(tag);
@@ -25,24 +28,31 @@ function createElement(tag, className, attrs = {}) {
   return el;
 }
 
-function createPolaroidCard(photo, extraClass = '', showCaption = true) {
-  const figure = createElement('figure', `polaroid ${extraClass}`.trim());
-  figure.style.margin = '0';
+function createPolaroidCard(
+  photo,
+  extraClass = "",
+  showCaption = true,
+  loadingMode = "eager",
+) {
+  const figure = createElement("figure", `polaroid ${extraClass}`.trim());
+  figure.style.margin = "0";
 
-  const tape = createElement('span', 'polaroid__tape', { 'aria-hidden': 'true' });
-  const photoBox = createElement('div', 'polaroid__photo');
-  const img = createElement('img', '', {
+  const tape = createElement("span", "polaroid__tape", {
+    "aria-hidden": "true",
+  });
+  const photoBox = createElement("div", "polaroid__photo");
+  const img = createElement("img", "", {
     src: photo.src,
-    alt: photo.alt || photo.caption || 'Foto kenangan',
-    loading: 'eager',
-    decoding: 'async',
+    alt: photo.alt || photo.caption || "Foto kenangan",
+    loading: loadingMode,
+    decoding: "async",
   });
   photoBox.appendChild(img);
 
   figure.append(tape, photoBox);
 
   if (showCaption && photo.caption) {
-    const caption = createElement('figcaption', 'polaroid__caption');
+    const caption = createElement("figcaption", "polaroid__caption");
     caption.textContent = photo.caption;
     figure.appendChild(caption);
   }
@@ -52,20 +62,20 @@ function createPolaroidCard(photo, extraClass = '', showCaption = true) {
 
 function createStickerNode(label, modifierClass, variantIndex = 0) {
   const palettes = [
-    { fill: '#F4B8D4', stroke: '#FFFDFB' },
-    { fill: '#DFC3F2', stroke: '#FFFDFB' },
-    { fill: '#FCE3EE', stroke: '#FFFDFB' },
+    { fill: "#F4B8D4", stroke: "#FFFDFB" },
+    { fill: "#DFC3F2", stroke: "#FFFDFB" },
+    { fill: "#FCE3EE", stroke: "#FFFDFB" },
   ];
   const palette = palettes[variantIndex % palettes.length];
 
-  const wrapper = createElement('div', `peel-sticker ${modifierClass}`);
-  const btn = createElement('button', 'peel-sticker__btn', {
-    type: 'button',
-    'aria-label': `Stiker dekoratif: ${label}. Seret atau tekan spasi untuk menggeser.`,
-    'aria-pressed': 'false',
+  const wrapper = createElement("div", `peel-sticker ${modifierClass}`);
+  const btn = createElement("button", "peel-sticker__btn", {
+    type: "button",
+    "aria-label": `Stiker dekoratif: ${label}. Seret atau tekan spasi untuk menggeser.`,
+    "aria-pressed": "false",
   });
 
-  const badge = createElement('span', 'peel-sticker__badge');
+  const badge = createElement("span", "peel-sticker__badge");
   badge.innerHTML = `
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <path
@@ -78,7 +88,7 @@ function createStickerNode(label, modifierClass, variantIndex = 0) {
     </svg>
   `;
 
-  const text = createElement('span', 'peel-sticker__label');
+  const text = createElement("span", "peel-sticker__label");
   text.textContent = label;
   badge.appendChild(text);
   btn.appendChild(badge);
@@ -87,31 +97,37 @@ function createStickerNode(label, modifierClass, variantIndex = 0) {
 }
 
 function renderSection01Hero() {
-  const wallEl = document.getElementById('pinned-photo-wall');
-  const musicSlot = document.getElementById('music-pill-slot');
-  const heroSection = document.getElementById('birthday-wall');
+  const wallEl = document.getElementById("pinned-photo-wall");
+  const musicSlot = document.getElementById("music-pill-slot");
+  const heroSection = document.getElementById("birthday-wall");
 
   if (wallEl) {
-    wallEl.innerHTML = '';
+    wallEl.innerHTML = "";
 
-    // 4 Polaroid di sekitar foto cutout
+    // 3 Polaroid di sekitar foto cutout
     SITE_CONFIG.hero.wallPhotos.forEach((photo, idx) => {
-      const card = createPolaroidCard(photo, `wall-polaroid wall-polaroid--0${idx + 1}`);
+      const card = createPolaroidCard(
+        photo,
+        `wall-polaroid wall-polaroid--0${idx + 1}`,
+      );
       wallEl.appendChild(card);
     });
 
-    // Foto Cutout Transparan Kamu (Opsi 1: Soft Fade di atas MusicPill)
-    const cutoutWrap = createElement('div', 'hero-cutout-wrap hero-cutout-float');
-    const picture = createElement('picture');
-    const webpSource = createElement('source', '', {
+    // Foto Cutout Transparan (Opsi 1: Soft Fade di atas MusicPill)
+    const cutoutWrap = createElement(
+      "div",
+      "hero-cutout-wrap hero-cutout-float",
+    );
+    const picture = createElement("picture");
+    const webpSource = createElement("source", "", {
       srcset: SITE_CONFIG.hero.cutoutImage.src,
-      type: 'image/webp',
+      type: "image/webp",
     });
-    const cutoutImg = createElement('img', 'hero-cutout-img', {
+    const cutoutImg = createElement("img", "hero-cutout-img", {
       src: SITE_CONFIG.hero.cutoutImage.fallbackSrc,
       alt: SITE_CONFIG.hero.cutoutImage.alt,
-      decoding: 'async',
-      fetchpriority: 'high',
+      decoding: "async",
+      fetchpriority: "high",
     });
 
     picture.append(webpSource, cutoutImg);
@@ -128,7 +144,7 @@ function renderSection01Hero() {
             src="${firstTrack.cover}"
             alt="Sampul lagu ${firstTrack.title}"
             onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"
-            data-fallback="${firstTrack.fallbackCover || 'assets/images/placeholders/album-cover.svg'}"
+            data-fallback="${firstTrack.fallbackCover || "assets/images/placeholders/album-cover.svg"}"
           />
         </div>
         <div class="music-pill__body">
@@ -172,7 +188,7 @@ function renderSection01Hero() {
             </div>
             <div class="music-pill__time-row">
               <span id="music-time-current">0:00</span>
-              <span class="music-pill__status" id="music-status-label">Siap diputar</span>
+              <span class="music-pill__status" id="music-status-label">Play lagunya yaa</span>
               <span id="music-time-duration">0:00</span>
             </div>
           </div>
@@ -183,22 +199,35 @@ function renderSection01Hero() {
 
   if (heroSection) {
     const stickerDefs = [
-      { label: SITE_CONFIG.stickers[0] || 'SPESIAL', cls: 'peel-sticker--sec1-left', idx: 0 },
-      { label: SITE_CONFIG.stickers[2] || 'HALO KAMU', cls: 'peel-sticker--sec1-right', idx: 1 },
-      { label: SITE_CONFIG.stickers[6] || 'UNTUKMU', cls: 'peel-sticker--sec1-bottom', idx: 2 },
+      {
+        label: SITE_CONFIG.stickers[0] || "SPESIAL",
+        cls: "peel-sticker--sec1-left",
+        idx: 0,
+      },
+      {
+        label: SITE_CONFIG.stickers[2] || "HALO KAMU",
+        cls: "peel-sticker--sec1-right",
+        idx: 1,
+      },
+      {
+        label: SITE_CONFIG.stickers[6] || "UNTUKMU",
+        cls: "peel-sticker--sec1-bottom",
+        idx: 2,
+      },
     ];
     stickerDefs.forEach((item) => {
-      heroSection.appendChild(createStickerNode(item.label, item.cls, item.idx));
+      heroSection.appendChild(
+        createStickerNode(item.label, item.cls, item.idx),
+      );
     });
   }
 }
 
 function renderSection02Scrapbook() {
-  const stageEl = document.getElementById('scrapbook-stage');
-  const sec2 = document.getElementById('scrapbook');
+  const stageEl = document.getElementById("scrapbook-stage");
+  const sec2 = document.getElementById("scrapbook");
 
   if (stageEl) {
-    // 8 polaroid clustered over the center hidden message
     const slots = [
       { x: 50, y: 50, rot: -6 },
       { x: 35, y: 42, rot: 7 },
@@ -212,9 +241,12 @@ function renderSection02Scrapbook() {
 
     SITE_CONFIG.scrapbook.photos.forEach((photo, idx) => {
       const slot = slots[idx % slots.length];
-      const card = createPolaroidCard(photo, 'scrapbook-polaroid', false);
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('aria-label', `Foto kenangan ${idx + 1}. Geser untuk membuka pesan.`);
+      const card = createPolaroidCard(photo, "scrapbook-polaroid", false);
+      card.setAttribute("tabindex", "0");
+      card.setAttribute(
+        "aria-label",
+        `Foto kenangan ${idx + 1}. Geser buat buka pesannya.`,
+      );
       card.dataset.rot = String(slot.rot);
       card.style.left = `${slot.x}%`;
       card.style.top = `${slot.y}%`;
@@ -226,9 +258,21 @@ function renderSection02Scrapbook() {
 
   if (sec2) {
     const stickerDefs = [
-      { label: SITE_CONFIG.stickers[1] || 'MEMORIES', cls: 'peel-sticker--sec2-left', idx: 1 },
-      { label: SITE_CONFIG.stickers[3] || 'CATATAN', cls: 'peel-sticker--sec2-right', idx: 0 },
-      { label: SITE_CONFIG.stickers[4] || 'SIMPAN INI', cls: 'peel-sticker--sec2-bottom', idx: 2 },
+      {
+        label: SITE_CONFIG.stickers[1] || "MEMORIES",
+        cls: "peel-sticker--sec2-left",
+        idx: 1,
+      },
+      {
+        label: SITE_CONFIG.stickers[3] || "CATATAN",
+        cls: "peel-sticker--sec2-right",
+        idx: 0,
+      },
+      {
+        label: SITE_CONFIG.stickers[4] || "SIMPAN INI",
+        cls: "peel-sticker--sec2-bottom",
+        idx: 2,
+      },
     ];
     stickerDefs.forEach((item) => {
       sec2.appendChild(createStickerNode(item.label, item.cls, item.idx));
@@ -237,21 +281,21 @@ function renderSection02Scrapbook() {
 }
 
 function renderSection03FlipCards() {
-  const gridEl = document.getElementById('flip-cards-grid');
-  const sec3 = document.getElementById('flip-cards');
+  const gridEl = document.getElementById("flip-cards-grid");
+  const sec3 = document.getElementById("flip-cards");
 
   if (gridEl) {
-    gridEl.innerHTML = '';
+    gridEl.innerHTML = "";
     const tilts = [-3, 4, -3];
 
     SITE_CONFIG.flipCards.cards.forEach((cardData, idx) => {
-      const slot = createElement('div', 'flip-card-slot');
-      slot.style.setProperty('--card-tilt', `${tilts[idx % tilts.length]}deg`);
+      const slot = createElement("div", "flip-card-slot");
+      slot.style.setProperty("--card-tilt", `${tilts[idx % tilts.length]}deg`);
 
-      const btn = createElement('button', 'flip-card', {
-        type: 'button',
-        'aria-pressed': 'false',
-        'aria-label': `Kartu ucapan ${idx + 1}: ${cardData.frontCaption}. Ketuk untuk membalik kartu.`,
+      const btn = createElement("button", "flip-card", {
+        type: "button",
+        "aria-pressed": "false",
+        "aria-label": `Kartu ucapan ${idx + 1}: ${cardData.frontCaption}. Ketuk untuk membalik kartu.`,
       });
 
       btn.innerHTML = `
@@ -264,7 +308,7 @@ function renderSection03FlipCards() {
           </div>
           <div class="flip-card__face flip-card__face--back">
             <p class="flip-card__back-message">${cardData.backMessage}</p>
-            <span class="flip-card__back-hint">Ketuk lagi untuk tutup</span>
+            <span class="flip-card__back-hint">Klik lagi buat balik</span>
           </div>
         </div>
       `;
@@ -276,9 +320,21 @@ function renderSection03FlipCards() {
 
   if (sec3) {
     const stickerDefs = [
-      { label: SITE_CONFIG.stickers[11] || 'WISHES', cls: 'peel-sticker--sec3-left', idx: 0 },
-      { label: SITE_CONFIG.stickers[7] || 'BAB BARU', cls: 'peel-sticker--sec3-right', idx: 1 },
-      { label: SITE_CONFIG.stickers[9] || 'MANIS', cls: 'peel-sticker--sec3-bottom', idx: 2 },
+      {
+        label: SITE_CONFIG.stickers[11] || "WISHES",
+        cls: "peel-sticker--sec3-left",
+        idx: 0,
+      },
+      {
+        label: SITE_CONFIG.stickers[7] || "BAB BARU",
+        cls: "peel-sticker--sec3-right",
+        idx: 1,
+      },
+      {
+        label: SITE_CONFIG.stickers[9] || "MANIS",
+        cls: "peel-sticker--sec3-bottom",
+        idx: 2,
+      },
     ];
     stickerDefs.forEach((item) => {
       sec3.appendChild(createStickerNode(item.label, item.cls, item.idx));
@@ -287,23 +343,36 @@ function renderSection03FlipCards() {
 }
 
 function renderSection04Letter() {
-  const bodyEl = document.getElementById('letter-body');
-  const sec4 = document.getElementById('birthday-letter');
+  const bodyEl = document.getElementById("letter-body");
+  const sec4 = document.getElementById("birthday-letter");
 
   if (bodyEl) {
-    bodyEl.innerHTML = '';
-    const words = SITE_CONFIG.letter.body.trim().split(/\s+/);
-    words.forEach((word, idx) => {
-      const span = createElement('span', 'letter-word');
-      span.textContent = idx < words.length - 1 ? `${word} ` : word;
-      bodyEl.appendChild(span);
+    bodyEl.innerHTML = "";
+    const paragraphs = SITE_CONFIG.letter.body.trim().split(/\n\s*\n+/);
+    paragraphs.forEach((paragraphText) => {
+      const p = createElement("p", "letter-paragraph");
+      const words = paragraphText.trim().split(/\s+/);
+      words.forEach((word, idx) => {
+        const span = createElement("span", "letter-word");
+        span.textContent = idx < words.length - 1 ? `${word} ` : word;
+        p.appendChild(span);
+      });
+      bodyEl.appendChild(p);
     });
   }
 
   if (sec4) {
     const stickerDefs = [
-      { label: SITE_CONFIG.stickers[5] || 'RAHASIA', cls: 'peel-sticker--sec4-left', idx: 1 },
-      { label: SITE_CONFIG.stickers[10] || 'HARI INI', cls: 'peel-sticker--sec4-right', idx: 0 },
+      {
+        label: SITE_CONFIG.stickers[5] || "RAHASIA",
+        cls: "peel-sticker--sec4-left",
+        idx: 1,
+      },
+      {
+        label: SITE_CONFIG.stickers[10] || "HARI INI",
+        cls: "peel-sticker--sec4-right",
+        idx: 0,
+      },
     ];
     stickerDefs.forEach((item) => {
       sec4.appendChild(createStickerNode(item.label, item.cls, item.idx));
@@ -312,16 +381,18 @@ function renderSection04Letter() {
 }
 
 function createHangingPolaroid(photo) {
-  const figure = createElement('figure', 'hanging-polaroid');
-  figure.style.margin = '0';
+  const figure = createElement("figure", "hanging-polaroid");
+  figure.style.margin = "0";
 
-  const pin = createElement('span', 'hanging-polaroid__pin', { 'aria-hidden': 'true' });
-  const photoBox = createElement('div', 'hanging-polaroid__photo');
-  const img = createElement('img', '', {
+  const pin = createElement("span", "hanging-polaroid__pin", {
+    "aria-hidden": "true",
+  });
+  const photoBox = createElement("div", "hanging-polaroid__photo");
+  const img = createElement("img", "", {
     src: photo.src,
-    alt: photo.alt || 'Foto kenangan',
-    loading: 'lazy',
-    decoding: 'async',
+    alt: photo.alt || "Foto kenangan",
+    loading: "lazy",
+    decoding: "async",
   });
   photoBox.appendChild(img);
 
@@ -330,17 +401,18 @@ function createHangingPolaroid(photo) {
 }
 
 function renderSection05Finale() {
-  const wallEl = document.getElementById('hanging-wall');
+  const wallEl = document.getElementById("hanging-wall");
   if (!wallEl) return;
 
-  wallEl.innerHTML = '';
-  const line = createElement('div', 'hanging-wall__line', { 'aria-hidden': 'true' });
-  const track = createElement('div', 'clothesline-track');
+  wallEl.innerHTML = "";
+  const line = createElement("div", "hanging-wall__line", {
+    "aria-hidden": "true",
+  });
+  const track = createElement("div", "clothesline-track");
 
-  // Duplikasi 2 set identik untuk loop marquee mulus 0% -> -50%
   for (let copy = 0; copy < 2; copy += 1) {
-    const set = createElement('div', 'clothesline-set');
-    if (copy === 1) set.setAttribute('aria-hidden', 'true');
+    const set = createElement("div", "clothesline-set");
+    if (copy === 1) set.setAttribute("aria-hidden", "true");
     SITE_CONFIG.finale.hangingPhotos.forEach((photo) => {
       set.appendChild(createHangingPolaroid(photo));
     });
@@ -351,15 +423,15 @@ function renderSection05Finale() {
 }
 
 function renderSecretVault() {
-  const gridEl = document.getElementById('secret-grid');
+  const gridEl = document.getElementById("secret-grid");
   if (!gridEl || !SITE_CONFIG.secret) return;
 
-  gridEl.innerHTML = '';
+  gridEl.innerHTML = "";
   const tilts = [-4, 3, -2.5, 4, -3, 2.5];
 
   SITE_CONFIG.secret.photos.forEach((photo, idx) => {
-    const card = createPolaroidCard(photo, 'secret-polaroid', false);
-    card.style.setProperty('--secret-tilt', `${tilts[idx % tilts.length]}deg`);
+    const card = createPolaroidCard(photo, "secret-polaroid", false, "lazy");
+    card.style.setProperty("--secret-tilt", `${tilts[idx % tilts.length]}deg`);
     gridEl.appendChild(card);
   });
 }
@@ -368,10 +440,19 @@ function applyStaticCopy() {
   document.title = SITE_CONFIG.meta.pageTitle;
   const setText = (selector, value) => {
     const el = document.querySelector(selector);
-    if (el && typeof value === 'string') {
+    if (el && typeof value === "string") {
       el.textContent = value;
     }
   };
+
+  if (SITE_CONFIG.intro) {
+    setText('[data-config="intro.title"]', SITE_CONFIG.intro.title);
+    setText('[data-config="intro.subtitle"]', SITE_CONFIG.intro.subtitle);
+    const introBtn = document.getElementById("intro-start-btn");
+    if (introBtn && SITE_CONFIG.intro.buttonAriaLabel) {
+      introBtn.setAttribute("aria-label", SITE_CONFIG.intro.buttonAriaLabel);
+    }
+  }
 
   setText('[data-config="hero.eyebrow"]', SITE_CONFIG.hero.eyebrow);
   const heroTitleEl = document.querySelector('[data-config="hero.title"]');
@@ -388,37 +469,61 @@ function applyStaticCopy() {
   }
   setText('[data-config="hero.subtitle"]', SITE_CONFIG.hero.subtitle);
 
-  setText('[data-config="hero.nextButtonLabel"]', SITE_CONFIG.hero.nextButtonLabel);
+  setText(
+    '[data-config="hero.nextButtonLabel"]',
+    SITE_CONFIG.hero.nextButtonLabel,
+  );
 
   setText('[data-config="scrapbook.eyebrow"]', SITE_CONFIG.scrapbook.eyebrow);
   setText('[data-config="scrapbook.title"]', SITE_CONFIG.scrapbook.title);
-  setText('[data-config="scrapbook.instruction"]', SITE_CONFIG.scrapbook.instruction);
-  setText('[data-config="scrapbook.hiddenMessage"]', SITE_CONFIG.scrapbook.hiddenMessage);
+  setText(
+    '[data-config="scrapbook.instruction"]',
+    SITE_CONFIG.scrapbook.instruction,
+  );
+  setText(
+    '[data-config="scrapbook.hiddenMessage"]',
+    SITE_CONFIG.scrapbook.hiddenMessage,
+  );
 
   setText('[data-config="flipCards.eyebrow"]', SITE_CONFIG.flipCards.eyebrow);
   setText('[data-config="flipCards.title"]', SITE_CONFIG.flipCards.title);
-  setText('[data-config="flipCards.instruction"]', SITE_CONFIG.flipCards.instruction);
+  setText(
+    '[data-config="flipCards.instruction"]',
+    SITE_CONFIG.flipCards.instruction,
+  );
 
   setText('[data-config="letter.eyebrow"]', SITE_CONFIG.letter.eyebrow);
   setText('[data-config="letter.greeting"]', SITE_CONFIG.letter.greeting);
-  setText('[data-config="letter.envelopeLabel"]', `Untuk ${SITE_CONFIG.meta.recipientName}`);
+  setText(
+    '[data-config="letter.envelopeLabel"]',
+    `Untuk ${SITE_CONFIG.meta.recipientName}`,
+  );
   setText('[data-config="letter.signOff"]', SITE_CONFIG.letter.signOff);
 
   setText('[data-config="finale.eyebrow"]', SITE_CONFIG.finale.eyebrow);
   setText('[data-config="finale.title"]', SITE_CONFIG.finale.title);
   setText('[data-config="finale.closingNote"]', SITE_CONFIG.finale.closingNote);
-  setText('[data-config="finale.backToTopLabel"]', SITE_CONFIG.finale.backToTopLabel);
   setText('[data-config="meta.footerCredit"]', SITE_CONFIG.meta.footerCredit);
 
   if (SITE_CONFIG.secret) {
-    setText('[data-config="secret.triggerLabel"]', SITE_CONFIG.secret.triggerLabel);
+    setText(
+      '[data-config="secret.triggerLabel"]',
+      SITE_CONFIG.secret.triggerLabel,
+    );
     setText('[data-config="secret.eyebrow"]', SITE_CONFIG.secret.eyebrow);
     setText('[data-config="secret.title"]', SITE_CONFIG.secret.title);
     setText('[data-config="secret.subtitle"]', SITE_CONFIG.secret.subtitle);
   }
+
+  if (SITE_CONFIG.invite) {
+    setText(
+      '[data-config="invite.triggerLabel"]',
+      SITE_CONFIG.invite.triggerLabel,
+    );
+  }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   applyStaticCopy();
   renderSection01Hero();
   renderSection02Scrapbook();

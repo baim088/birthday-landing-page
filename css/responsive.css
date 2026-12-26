@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Responsive Breakpoints — Interactive Birthday Landing Page
+   Responsive Breakpoints — Interactive Birthday Landing Page Template
    Desktop: >= 1200px | Tablet: 810px - 1199.98px | Mobile: <= 809.98px
    ========================================================================== */
 
@@ -30,8 +30,8 @@
   }
 
   .peel-sticker {
-    width: 180px;
-    height: 180px;
+    width: 164px;
+    height: 164px;
   }
 
   .flip-cards-grid {
@@ -54,67 +54,120 @@
 }
 
 @media (max-width: 809.98px) {
-  .section-birthday-wall,
+  .section-birthday-wall {
+    padding: 16px 20px 30px;
+  }
+
+  .section-birthday-wall .section-inner {
+    gap: 9px;
+  }
+
   .section-scrapbook,
   .section-flip-cards,
-  .section-letter {
-    padding: 48px 24px;
+  .section-letter,
+  .section-secret {
+    padding: 16px 20px 108px;
+  }
+
+  .section-scrapbook .section-inner,
+  .section-flip-cards .section-inner,
+  .section-finale .section-inner,
+  .section-secret .section-inner {
+    gap: 8px;
   }
 
   .section-finale {
-    padding: 48px 0 40px;
+    padding: 16px 0 132px;
+  }
+
+  .view-topbar {
+    display: none;
+  }
+
+  .view-nav-btn--desktop-only {
+    display: none;
+  }
+
+  .view-bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: 8px;
+    position: relative;
+    z-index: 6;
+  }
+
+  .view-bottom-nav .view-nav-btn--icon {
+    min-width: 46px;
+    min-height: 46px;
+    padding: 10px;
+    font-size: 16px;
   }
 
   .section-instruction {
-    font-size: 22px;
+    font-size: 21px;
   }
 
   .pinned-photo-wall {
-    height: 292px;
-    margin-top: 0;
+    height: 342px;
+    margin-top: 6px;
     margin-bottom: -14px;
   }
 
   .hero-cutout-wrap {
-    width: 248px;
+    width: 196px;
     z-index: 4;
   }
 
   .hero-cutout-img {
-    max-height: 292px;
-  }
-
-  .wall-polaroid--03 {
-    display: none;
+    max-height: 222px;
   }
 
   .wall-polaroid {
-    width: 144px;
-    padding: 7px 7px 11px;
-    gap: 7px;
+    width: 102px;
+    padding: 5px 5px 8px;
+    gap: 4px;
   }
 
   .wall-polaroid--01 {
-    left: -10px;
-    top: 4px;
-    transform: rotate(-12deg);
+    left: 0;
+    top: 14px;
+    transform: rotate(-9deg);
+    z-index: 2;
+  }
+
+  .wall-polaroid--03 {
+    display: flex;
+    left: 50%;
+    top: 0;
+    bottom: auto;
+    width: 102px;
+    transform: translateX(-50%) rotate(2deg);
+    z-index: 3;
+  }
+
+  .wall-polaroid--03:hover {
+    transform: translateX(-50%) rotate(2deg);
   }
 
   .wall-polaroid--02 {
-    right: -8px;
-    top: 4px;
-    width: 156px;
-    transform: rotate(10deg);
+    right: 0;
+    top: 14px;
+    width: 104px;
+    transform: rotate(8deg);
+    z-index: 2;
   }
 
   .polaroid__tape {
-    width: 48px;
-    height: 16px;
-    top: -7px;
+    width: 36px;
+    height: 12px;
+    top: -5px;
   }
 
   .polaroid__caption {
-    font-size: 18px;
+    font-size: 13.5px;
   }
 
   .music-pill {
@@ -131,21 +184,21 @@
   }
 
   .peel-sticker {
-    width: 112px;
-    height: 112px;
+    width: 92px;
+    height: 92px;
   }
 
   .peel-sticker--sec1-left {
-    top: 440px;
+    top: 418px;
     bottom: auto;
-    left: -22px;
+    left: 6px;
     transform: rotate(-12deg);
   }
 
   .peel-sticker--sec1-right {
-    top: 440px;
+    top: 418px;
     bottom: auto;
-    right: -22px;
+    right: 6px;
     transform: rotate(14deg);
   }
 
@@ -153,12 +206,9 @@
     display: none;
   }
 
-  .section-scrapbook {
-    padding: 28px 20px 80px;
-  }
-
   .scrapbook-stage {
-    height: 620px;
+    height: 365px;
+    margin-top: 2px;
   }
 
   .scrapbook-polaroid {
@@ -182,30 +232,26 @@
   }
 
   .peel-sticker--sec2-left {
-    top: 196px;
+    top: 112px;
     bottom: auto;
-    left: -24px;
+    left: 6px;
   }
 
   .peel-sticker--sec2-right {
-    top: 214px;
+    top: 120px;
     bottom: auto;
-    right: -24px;
+    right: 6px;
   }
 
   .peel-sticker--sec2-bottom {
     display: none;
   }
 
-  .section-flip-cards {
-    padding: 28px 20px 92px;
-  }
-
   .flip-cards-grid {
     grid-template-columns: 1fr;
     max-width: 316px;
-    gap: 32px;
-    margin-top: 20px;
+    gap: 28px;
+    margin-top: 12px;
   }
 
   .flip-card {
@@ -221,29 +267,25 @@
   }
 
   .peel-sticker--sec3-left {
-    top: 82px;
-    left: -24px;
+    top: 52px;
+    left: 6px;
   }
 
   .peel-sticker--sec3-right {
-    top: 82px;
-    right: -24px;
+    top: 52px;
+    right: 6px;
   }
 
   .peel-sticker--sec3-bottom {
     display: none;
   }
 
-  .section-letter {
-    padding: 28px 20px 96px;
-  }
-
   .section-letter .section-inner {
-    gap: 20px;
+    gap: 12px;
   }
 
   .letter-envelope-stage {
-    min-height: 360px;
+    min-height: 290px;
   }
 
   .envelope {
@@ -278,17 +320,13 @@
     gap: 18px;
   }
 
-  .section-finale {
-    padding: 28px 0 92px;
-  }
-
   .view-topbar--dark {
     padding: 0 20px;
   }
 
   .hanging-wall {
-    height: 256px;
-    margin: 20px 0 14px;
+    height: 236px;
+    margin: 8px 0 6px;
   }
 
   .clothesline-set {
@@ -298,30 +336,35 @@
 
   .hanging-polaroid {
     width: auto;
-    padding: 7px 7px 20px;
+    padding: 7px 7px 18px;
   }
 
   .hanging-polaroid__photo {
     width: auto;
-    height: 145px;
+    height: 136px;
   }
 
   .hanging-polaroid__photo img {
-    max-width: 224px;
+    max-width: 210px;
+  }
+
+  .finale-closing {
+    gap: 12px;
   }
 
   .finale-closing-note {
-    font-size: 26px;
+    font-size: 25px;
   }
 
-  .section-secret {
-    padding: 28px 20px 96px;
+  .site-footer {
+    margin-top: 2px;
+    gap: 4px;
   }
 
   .secret-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 10px;
   }
 
   .secret-polaroid {

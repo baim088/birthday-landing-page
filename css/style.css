@@ -22,6 +22,7 @@ body {
   line-height: 1.5;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 520ms ease;
 }
 
 img {
@@ -53,8 +54,13 @@ button {
   display: none !important;
 }
 
+.view-section.is-leaving {
+  animation: viewLeave 180ms ease-out forwards;
+  pointer-events: none;
+}
+
 .view-section.is-entering {
-  animation: viewEnter 380ms var(--ease-out-expo) both;
+  animation: viewEnter 480ms var(--ease-out-expo) both;
 }
 
 .section-inner {
@@ -93,6 +99,98 @@ button {
   margin: 0;
   font-family: var(--font-hand);
   font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* 00 • Welcome Intro Gate (Pink Heart Seal) */
+.section-intro {
+  background: radial-gradient(
+    circle at 24% 20%,
+    #fff8fc 0%,
+    var(--bg-sec-01) 62%,
+    #f9e4f1 100%
+  );
+  min-height: 100svh;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.section-intro .section-inner {
+  max-width: 540px;
+  gap: 28px;
+}
+
+.intro-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.6vw, 54px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+.intro-seal-btn {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.intro-seal {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    #ffffff 0%,
+    #ffeaf4 65%,
+    #fbd2e6 100%
+  );
+  border: 2px solid rgba(240, 98, 162, 0.34);
+  box-shadow:
+    0 14px 34px rgba(240, 98, 162, 0.24),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.32s var(--ease-out-expo),
+    box-shadow 0.32s ease;
+}
+
+.intro-seal-btn:hover .intro-seal {
+  transform: scale(1.07);
+  box-shadow:
+    0 18px 40px rgba(240, 98, 162, 0.34),
+    inset 0 2px 6px rgba(255, 255, 255, 0.95);
+}
+
+.intro-seal-btn:active .intro-seal {
+  transform: scale(0.94);
+}
+
+.section-intro.is-leaving .intro-seal {
+  transform: scale(1.16);
+  opacity: 0.7;
+}
+
+.intro-subtitle {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(24px, 2.8vw, 32px);
   font-weight: 500;
   line-height: 1.2;
   text-align: center;
@@ -140,11 +238,11 @@ button {
 .pinned-photo-wall {
   position: relative;
   width: 100%;
-  height: 392px;
+  height: 414px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  margin-top: 2px;
+  margin-top: 14px;
   margin-bottom: -18px;
   z-index: 3;
 }
@@ -517,6 +615,10 @@ button {
   padding: 0 24px;
 }
 
+.view-bottom-nav {
+  display: none;
+}
+
 .view-nav-btn {
   display: inline-flex;
   align-items: center;
@@ -645,19 +747,19 @@ button {
 
 .peel-sticker--sec2-left {
   top: 110px;
-  left: -20px;
+  left: 24px;
   transform: rotate(-12deg);
 }
 
 .peel-sticker--sec2-right {
   top: 190px;
-  right: -20px;
+  right: 24px;
   transform: rotate(13deg);
 }
 
 .peel-sticker--sec2-bottom {
   bottom: 24px;
-  left: 40px;
+  left: 48px;
   transform: rotate(-9deg);
 }
 
@@ -809,19 +911,19 @@ button {
 
 .peel-sticker--sec1-left {
   top: 70px;
-  left: -20px;
+  left: 24px;
   transform: rotate(-14deg);
 }
 
 .peel-sticker--sec1-right {
   top: 120px;
-  right: -20px;
+  right: 24px;
   transform: rotate(15deg);
 }
 
 .peel-sticker--sec1-bottom {
   bottom: 24px;
-  left: 36px;
+  left: 48px;
   transform: rotate(-8deg);
 }
 
@@ -952,19 +1054,19 @@ button {
 
 .peel-sticker--sec3-left {
   top: 120px;
-  left: -20px;
+  left: 24px;
   transform: rotate(-13deg);
 }
 
 .peel-sticker--sec3-right {
   top: 160px;
-  right: -20px;
+  right: 24px;
   transform: rotate(12deg);
 }
 
 .peel-sticker--sec3-bottom {
   bottom: 24px;
-  left: 44px;
+  left: 48px;
   transform: rotate(-8deg);
 }
 
@@ -1190,11 +1292,18 @@ button {
 
 .letter-body {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   font-family: var(--font-display);
   font-size: clamp(22px, 2.8vw, 32px);
   font-weight: 400;
   line-height: 1.65;
   color: var(--color-text-primary);
+}
+
+.letter-paragraph {
+  margin: 0;
 }
 
 .letter-word {
@@ -1251,13 +1360,13 @@ button {
 
 .peel-sticker--sec4-left {
   top: 210px;
-  left: -20px;
+  left: 24px;
   transform: rotate(-10deg);
 }
 
 .peel-sticker--sec4-right {
   bottom: 90px;
-  right: -20px;
+  right: 24px;
   transform: rotate(12deg);
 }
 
@@ -1404,6 +1513,36 @@ button {
   line-height: 1.2;
   text-align: center;
   color: var(--color-finale-primary);
+}
+
+.finale-invite-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 26px;
+  border-radius: var(--radius-button);
+  background: linear-gradient(135deg, #f4b8d4 0%, #f79ac6 100%);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(244, 184, 212, 0.28);
+  transition:
+    transform 0.24s var(--ease-out-expo),
+    box-shadow 0.24s ease,
+    filter 0.2s ease;
+}
+
+.finale-invite-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(244, 184, 212, 0.38);
+  filter: brightness(1.03);
+}
+
+.finale-invite-btn:active {
+  transform: scale(0.97);
 }
 
 .site-footer {

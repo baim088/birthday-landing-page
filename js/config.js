@@ -1,7 +1,7 @@
 /**
  * ==========================================================================
- * Centralized Personalization Config — Birthday Landing Page Template
- * Edit file ini untuk mengganti nama, lagu, foto, ucapan, dan isi surat.
+ * Centralized Personalization Config — Interactive Birthday Landing Page Template
+ * Edit file ini untuk mengganti nama, lagu, foto, ucapan, surat, dan undangan.
  * ==========================================================================
  */
 
@@ -13,10 +13,16 @@ export const SITE_CONFIG = {
     footerCredit: "UNTUKMU • HARI SPESIAL",
   },
 
+  intro: {
+    title: "Haii, ada kejutan kecil buat kamu",
+    subtitle: "nyalain lagunya dulu yaa",
+    buttonAriaLabel: "Klik untuk membuka kejutan",
+  },
+
   hero: {
     eyebrow: "SPECIAL DAY",
     title: "Selamat Ulang Tahun, Kamu!",
-    subtitle: "Semoga harimu penuh hal baik",
+    subtitle: "Semoga hal-hal baik selalu menghampiri yaa",
     nextButtonLabel: "Lanjut →",
     nextTarget: "scrapbook",
     cutoutImage: {
@@ -60,7 +66,7 @@ export const SITE_CONFIG = {
   scrapbook: {
     eyebrow: "01 / MEMORIES",
     title: "Hari yang spesial",
-    instruction: "Geser foto-fotonya.",
+    instruction: "Coba deh geser foto-fotonya",
     hiddenMessage: "Terima kasih sudah selalu ada di ceritaku.",
     photos: [
       { id: "mem-01", src: "assets/images/placeholders/photo-01.svg" },
@@ -77,7 +83,7 @@ export const SITE_CONFIG = {
   flipCards: {
     eyebrow: "02 / WISHES",
     title: "Doa buat kamu",
-    instruction: "Ketuk kartunya.",
+    instruction: "Coba klik kartunya",
     cards: [
       {
         id: "flip-01",
@@ -106,7 +112,7 @@ export const SITE_CONFIG = {
   letter: {
     eyebrow: "03 / LETTER",
     greeting: "Untuk Kamu,",
-    body: "Hari ini hari spesialmu, dan aku cuma mau bilang terima kasih sudah hadir dan bikin banyak hal terasa lebih baik. Semoga di usia yang baru ini kamu selalu sehat, bahagia, dikelilingi hal-hal baik, dan terus bertumbuh menuju semua impianmu.",
+    body: "Hari ini hari spesialmu, dan aku cuma mau bilang terima kasih sudah hadir dan bikin banyak hal terasa lebih baik.\n\nSemoga di usia yang baru ini kamu selalu sehat, bahagia, dikelilingi hal-hal baik, dan terus bertumbuh menuju semua impianmu.",
     signOff: "Dari seseorang,",
   },
 
@@ -114,7 +120,6 @@ export const SITE_CONFIG = {
     eyebrow: "04 / FINALE",
     title: "Satu lagi buat kamu",
     closingNote: "Semoga semua hal baik selalu menyertaimu!",
-    backToTopLabel: "← Beranda",
     hangingPhotos: [
       { id: "hang-01", src: "assets/images/placeholders/photo-01.svg" },
       { id: "hang-02", src: "assets/images/placeholders/photo-02.svg" },
@@ -146,7 +151,7 @@ export const SITE_CONFIG = {
 
   secret: {
     triggerLabel: "jangan diklik 🤫",
-    eyebrow: "BONUS / TOP SECRET",
+    eyebrow: "BONUS",
     title: "Ketauan kepo 🤭",
     subtitle: "Arsip rahasia yang bisa kamu isi foto-foto random.",
     photos: [
@@ -161,5 +166,33 @@ export const SITE_CONFIG = {
       { id: "sec-09", src: "assets/images/placeholders/photo-03.svg" },
       { id: "sec-10", src: "assets/images/placeholders/photo-04.svg" },
     ],
+  },
+
+  invite: {
+    triggerLabel: "Buka undangan spesial ✨",
+    askPhoto: "assets/images/placeholders/photo-01.svg",
+    askEyebrow: "BIRTHDAY SPECIAL",
+    askTitle: "Mau jalan bareng aku nggak?",
+    askSubtitle: "janji bakal seru deh, ikut aja duluu 🤭",
+    yesLabel: "Mauuu ❤️",
+    noLabel: "Nggak dulu",
+    card: {
+      eyebrow: "DATE INVITATION",
+      scriptTitle: "Celebrating Your",
+      highlightTitle: "Special Day",
+      recipientLine: "SPECIAL COFFEE DATE • FOR YOU",
+      paragraphs: [
+        "Aku pengen ngajak kamu jalan berdua sebentar buat ngerayain hari spesialmu, ngobrol santai sambil ngopi sore.",
+        "Luangin waktumu yaa, ditunggu banget!",
+      ],
+      dateLabel: "SABTU",
+      dateValue: "28 Des 2026",
+      timeLabel: "JAM",
+      timeValue: "16.00 WIB",
+      placeLabel: "COFFEE SHOP",
+      placeValue: "Jakarta Pusat",
+      mapsLabel: "Cek di Maps",
+      mapsUrl: "https://maps.google.com/?q=Jakarta+Pusat",
+    },
   },
 };

@@ -8,10 +8,10 @@ const PLAY_ICON = '<path d="M8 5v14l11-7z"/>';
 const PAUSE_ICON = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
 
 function formatTime(seconds) {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
-  return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+  return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
 }
 
 /**
@@ -23,15 +23,18 @@ function createFallbackSynth() {
   let progressId = null;
   let isPlaying = false;
   let elapsed = 0;
-  const totalDuration = 24; // 24 detik loop lembut
-  const notes = [392.0, 392.0, 440.0, 392.0, 523.25, 493.88, 392.0, 392.0, 440.0, 392.0, 587.33, 523.25];
+  const totalDuration = 24;
+  const notes = [
+    392.0, 392.0, 440.0, 392.0, 523.25, 493.88, 392.0, 392.0, 440.0, 392.0,
+    587.33, 523.25,
+  ];
   let noteIdx = 0;
 
   const playNote = (freq) => {
     if (!ctx) return;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = 'sine';
+    osc.type = "sine";
     osc.frequency.setValueAtTime(freq, ctx.currentTime);
     gain.gain.setValueAtTime(0.001, ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.05);
@@ -59,7 +62,7 @@ function createFallbackSynth() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       if (!ctx) ctx = new AudioCtx();
-      if (ctx.state === 'suspended') ctx.resume();
+      if (ctx.state === "suspended") ctx.resume();
 
       isPlaying = true;
       playNote(notes[noteIdx % notes.length]);
@@ -84,17 +87,17 @@ function createFallbackSynth() {
 }
 
 function extractYouTubeId(track) {
-  if (!track) return '';
+  if (!track) return "";
   if (track.youtubeId) return track.youtubeId.trim();
-  if (!track.youtubeUrl) return '';
+  if (!track.youtubeUrl) return "";
   try {
     const url = new URL(track.youtubeUrl);
-    if (url.hostname.includes('youtu.be')) {
-      return url.pathname.replace('/', '').trim();
+    if (url.hostname.includes("youtu.be")) {
+      return url.pathname.replace("/", "").trim();
     }
-    return url.searchParams.get('v') || '';
+    return url.searchParams.get("v") || "";
   } catch {
-    return '';
+    return "";
   }
 }
 
@@ -107,22 +110,22 @@ function loadYouTubeIframeAPI() {
 
   ytApiPromise = new Promise((resolve, reject) => {
     const timeout = window.setTimeout(() => {
-      reject(new Error('YouTube IFrame API timeout'));
+      reject(new Error("YouTube IFrame API timeout"));
     }, 8000);
 
     const prevReady = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = () => {
       window.clearTimeout(timeout);
-      if (typeof prevReady === 'function') prevReady();
+      if (typeof prevReady === "function") prevReady();
       resolve(window.YT);
     };
 
-    const script = document.createElement('script');
-    script.src = 'https://www.youtube.com/iframe_api';
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
     script.async = true;
     script.onerror = () => {
       window.clearTimeout(timeout);
-      reject(new Error('Failed to load YouTube IFrame API'));
+      reject(new Error("Failed to load YouTube IFrame API"));
     };
     document.head.appendChild(script);
   });
@@ -131,27 +134,27 @@ function loadYouTubeIframeAPI() {
 }
 
 export function initMusicPill(tracks = []) {
-  const playBtn = document.getElementById('music-play-btn');
-  const prevBtn = document.getElementById('music-prev-btn');
-  const nextBtn = document.getElementById('music-next-btn');
-  const playIcon = document.getElementById('music-play-icon');
-  const titleEl = document.getElementById('music-track-title');
-  const artistEl = document.getElementById('music-track-artist');
-  const coverImg = document.querySelector('.music-pill__cover img');
-  const progressBar = document.getElementById('music-progress-bar');
-  const progressFill = document.getElementById('music-progress-fill');
-  const currentTimeEl = document.getElementById('music-time-current');
-  const durationEl = document.getElementById('music-time-duration');
-  const statusEl = document.getElementById('music-status-label');
-  const miniPlayBtn = document.getElementById('mini-music-play-btn');
-  const miniPlayIcon = document.getElementById('mini-music-play-icon');
-  const miniLabel = document.getElementById('mini-music-label');
+  const playBtn = document.getElementById("music-play-btn");
+  const prevBtn = document.getElementById("music-prev-btn");
+  const nextBtn = document.getElementById("music-next-btn");
+  const playIcon = document.getElementById("music-play-icon");
+  const titleEl = document.getElementById("music-track-title");
+  const artistEl = document.getElementById("music-track-artist");
+  const coverImg = document.querySelector(".music-pill__cover img");
+  const progressBar = document.getElementById("music-progress-bar");
+  const progressFill = document.getElementById("music-progress-fill");
+  const currentTimeEl = document.getElementById("music-time-current");
+  const durationEl = document.getElementById("music-time-duration");
+  const statusEl = document.getElementById("music-status-label");
+  const miniPlayBtn = document.getElementById("mini-music-play-btn");
+  const miniPlayIcon = document.getElementById("mini-music-play-icon");
+  const miniLabel = document.getElementById("mini-music-label");
 
   if (!playBtn || !tracks.length) return;
 
   let currentIndex = 0;
-  let mode = 'idle'; // 'youtube' | 'audio' | 'fallback'
-  let fallbackReason = 'Mode nada pratinjau';
+  let mode = "idle";
+  let fallbackReason = "Mode nada pratinjau";
   let ytPlayer = null;
   let ytReady = false;
   let ytPlaying = false;
@@ -159,7 +162,7 @@ export function initMusicPill(tracks = []) {
   let pendingPlay = false;
 
   const audio = new Audio();
-  audio.preload = 'metadata';
+  audio.preload = "metadata";
   const synth = createFallbackSynth();
 
   const stopYtPolling = () => {
@@ -169,33 +172,39 @@ export function initMusicPill(tracks = []) {
 
   const updateTitleMarquee = () => {
     if (!titleEl || !titleEl.parentElement) return;
-    titleEl.classList.remove('is-scrolling');
+    titleEl.classList.remove("is-scrolling");
     const overflow = titleEl.scrollWidth - titleEl.parentElement.clientWidth;
     if (overflow > 4) {
-      titleEl.style.setProperty('--marquee-offset', `-${overflow + 8}px`);
-      titleEl.classList.add('is-scrolling');
+      titleEl.style.setProperty("--marquee-offset", `-${overflow + 8}px`);
+      titleEl.classList.add("is-scrolling");
     }
   };
 
   const updateProgressUI = (current, total) => {
-    const pct = total > 0 ? Math.min(100, Math.max(0, (current / total) * 100)) : 0;
+    const pct =
+      total > 0 ? Math.min(100, Math.max(0, (current / total) * 100)) : 0;
     if (progressFill) progressFill.style.width = `${pct}%`;
-    if (progressBar) progressBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+    if (progressBar)
+      progressBar.setAttribute("aria-valuenow", String(Math.round(pct)));
     if (currentTimeEl) currentTimeEl.textContent = formatTime(current);
     if (durationEl) durationEl.textContent = formatTime(total);
   };
 
   const setPlayButtonState = (playing) => {
     if (playIcon) playIcon.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
-    playBtn.setAttribute('aria-label', playing ? 'Jeda lagu' : 'Putar lagu');
+    playBtn.setAttribute("aria-label", playing ? "Jeda lagu" : "Putar lagu");
     if (miniPlayIcon) miniPlayIcon.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
-    if (miniPlayBtn) miniPlayBtn.setAttribute('aria-label', playing ? 'Jeda lagu' : 'Putar lagu');
+    if (miniPlayBtn)
+      miniPlayBtn.setAttribute(
+        "aria-label",
+        playing ? "Jeda lagu" : "Putar lagu",
+      );
   };
 
   const startYtPolling = () => {
     stopYtPolling();
     ytPollTimer = window.setInterval(() => {
-      if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+      if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
       const cur = ytPlayer.getCurrentTime() || 0;
       const dur = ytPlayer.getDuration() || 0;
       updateProgressUI(cur, dur);
@@ -203,23 +212,26 @@ export function initMusicPill(tracks = []) {
   };
 
   const ensureYouTubeHost = () => {
-    let host = document.getElementById('yt-player-host');
+    let host = document.getElementById("yt-player-host");
     if (!host) {
-      host = document.createElement('div');
-      host.id = 'yt-player-host';
-      host.setAttribute('aria-hidden', 'true');
+      host = document.createElement("div");
+      host.id = "yt-player-host";
+      host.setAttribute("aria-hidden", "true");
       host.style.cssText =
-        'position:fixed;right:0;bottom:0;width:200px;height:200px;transform:scale(0.01);transform-origin:bottom right;pointer-events:none;overflow:hidden;z-index:1;';
-      const inner = document.createElement('div');
-      inner.id = 'yt-player-iframe';
+        "position:fixed;right:0;bottom:0;width:200px;height:200px;transform:scale(0.01);transform-origin:bottom right;pointer-events:none;overflow:hidden;z-index:1;";
+      const inner = document.createElement("div");
+      inner.id = "yt-player-iframe";
       host.appendChild(inner);
       document.body.appendChild(host);
     }
-    return 'yt-player-iframe';
+    return "yt-player-iframe";
   };
 
-  const switchToFallbackSynth = (autoplay = false, reason = 'Mode nada pratinjau') => {
-    mode = 'fallback';
+  const switchToFallbackSynth = (
+    autoplay = false,
+    reason = "Mode nada pratinjau",
+  ) => {
+    mode = "fallback";
     fallbackReason = reason;
     stopYtPolling();
     ytPlaying = false;
@@ -231,19 +243,20 @@ export function initMusicPill(tracks = []) {
       if (statusEl) statusEl.textContent = fallbackReason;
     } else {
       setPlayButtonState(false);
-      if (statusEl) statusEl.textContent = 'Siap diputar';
+      if (statusEl) statusEl.textContent = "Play lagunya yaa";
     }
   };
 
   const initYouTubeForTrack = async (videoId, autoplay = false) => {
-    mode = 'youtube';
+    mode = "youtube";
     ytReady = false;
     pendingPlay = autoplay;
-    if (statusEl) statusEl.textContent = autoplay ? 'Memuat YouTube...' : 'Siap diputar';
+    if (statusEl)
+      statusEl.textContent = autoplay ? "Memuat YouTube..." : "Siap diputar";
 
     try {
       const YT = await loadYouTubeIframeAPI();
-      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+      if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
         ytReady = true;
         if (autoplay || pendingPlay) {
           ytPlayer.loadVideoById(videoId);
@@ -265,8 +278,8 @@ export function initMusicPill(tracks = []) {
       };
 
       ytPlayer = new YT.Player(mountId, {
-        width: '200',
-        height: '200',
+        width: "200",
+        height: "200",
         videoId,
         playerVars,
         events: {
@@ -278,9 +291,14 @@ export function initMusicPill(tracks = []) {
               pendingPlay = false;
               ytPlayer.playVideo();
               window.setTimeout(() => {
-                if (mode === 'youtube' && !ytPlaying && ytPlayer.getPlayerState?.() !== 1 && ytPlayer.getPlayerState?.() !== 3) {
+                if (
+                  mode === "youtube" &&
+                  !ytPlaying &&
+                  ytPlayer.getPlayerState?.() !== 1 &&
+                  ytPlayer.getPlayerState?.() !== 3
+                ) {
                   setPlayButtonState(false);
-                  if (statusEl) statusEl.textContent = 'Ketuk Play lagi';
+                  if (statusEl) statusEl.textContent = "Ketuk Play lagi";
                 }
               }, 1800);
             }
@@ -290,14 +308,14 @@ export function initMusicPill(tracks = []) {
               ytPlaying = true;
               setPlayButtonState(true);
               startYtPolling();
-              if (statusEl) statusEl.textContent = 'Sedang diputar';
+              if (statusEl) statusEl.textContent = "Lagi muter ♪";
             } else if (event.data === YT.PlayerState.PAUSED) {
               ytPlaying = false;
               setPlayButtonState(false);
               stopYtPolling();
-              if (statusEl) statusEl.textContent = 'Dijeda';
+              if (statusEl) statusEl.textContent = "Lagi di-pause";
             } else if (event.data === YT.PlayerState.BUFFERING) {
-              if (statusEl) statusEl.textContent = 'Memuat lagu...';
+              if (statusEl) statusEl.textContent = "Memuat lagu...";
             } else if (event.data === YT.PlayerState.ENDED) {
               ytPlaying = false;
               stopYtPolling();
@@ -305,28 +323,30 @@ export function initMusicPill(tracks = []) {
                 loadTrack(currentIndex + 1, true);
               } else {
                 setPlayButtonState(false);
-                if (statusEl) statusEl.textContent = 'Selesai diputar';
+                if (statusEl) statusEl.textContent = "Udah selesai ♪";
               }
             }
           },
           onError: (event) => {
             const code = event?.data;
-            console.warn('YouTube Player error code:', code);
+            console.warn("YouTube Player error code:", code);
             const shouldPlayNow = pendingPlay || ytPlaying;
             pendingPlay = false;
             const restricted = code === 101 || code === 150;
             switchToFallbackSynth(
               shouldPlayNow,
-              restricted ? `YouTube dibatasi (${code})` : `YouTube error (${code ?? 'unknown'})`
+              restricted
+                ? `YouTube dibatasi (${code})`
+                : `YouTube error (${code ?? "unknown"})`,
             );
           },
         },
       });
     } catch (err) {
-      console.warn('YouTube API init failed:', err);
+      console.warn("YouTube API init failed:", err);
       const shouldPlayNow = pendingPlay;
       pendingPlay = false;
-      switchToFallbackSynth(shouldPlayNow, 'YouTube diblokir/offline');
+      switchToFallbackSynth(shouldPlayNow, "YouTube diblokir/offline");
     }
   };
 
@@ -343,7 +363,8 @@ export function initMusicPill(tracks = []) {
     if (artistEl) artistEl.textContent = track.artist;
     if (miniLabel) miniLabel.textContent = `${track.artist} — ${track.title}`;
     if (coverImg && track.cover) {
-      coverImg.dataset.fallback = track.fallbackCover || 'assets/images/placeholders/album-cover.svg';
+      coverImg.dataset.fallback =
+        track.fallbackCover || "assets/images/placeholders/album-cover.svg";
       coverImg.src = track.cover;
     }
     updateProgressUI(0, 0);
@@ -357,8 +378,8 @@ export function initMusicPill(tracks = []) {
     }
 
     if (track.src) {
-      mode = 'audio';
-      if (statusEl) statusEl.textContent = 'Siap diputar';
+      mode = "audio";
+      if (statusEl) statusEl.textContent = "Play lagunya yaa";
       audio.src = track.src;
       audio.load();
       if (autoplay) togglePlayback(true);
@@ -370,15 +391,19 @@ export function initMusicPill(tracks = []) {
 
   const togglePlayback = async (forcePlay = null) => {
     const currentlyPlaying =
-      (mode === 'youtube' && (ytPlaying || pendingPlay)) ||
-      (mode === 'audio' && !audio.paused) ||
-      (mode === 'fallback' && synth.playing);
+      (mode === "youtube" && (ytPlaying || pendingPlay)) ||
+      (mode === "audio" && !audio.paused) ||
+      (mode === "fallback" && synth.playing);
 
     const shouldPlay = forcePlay !== null ? forcePlay : !currentlyPlaying;
 
     if (!shouldPlay) {
       pendingPlay = false;
-      if (mode === 'youtube' && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+      if (
+        mode === "youtube" &&
+        ytPlayer &&
+        typeof ytPlayer.pauseVideo === "function"
+      ) {
         ytPlayer.pauseVideo();
       }
       audio.pause();
@@ -386,22 +411,22 @@ export function initMusicPill(tracks = []) {
       stopYtPolling();
       ytPlaying = false;
       setPlayButtonState(false);
-      if (statusEl) statusEl.textContent = 'Dijeda';
+      if (statusEl) statusEl.textContent = "Lagi di-pause";
       return;
     }
 
-    if (mode === 'youtube') {
-      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+    if (mode === "youtube") {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
         ytPlayer.playVideo();
       } else {
         pendingPlay = true;
         setPlayButtonState(true);
-        if (statusEl) statusEl.textContent = 'Memuat lagu...';
+        if (statusEl) statusEl.textContent = "Memuat lagu...";
       }
       return;
     }
 
-    if (mode === 'fallback') {
+    if (mode === "fallback") {
       synth.start(updateProgressUI);
       setPlayButtonState(true);
       if (statusEl) statusEl.textContent = fallbackReason;
@@ -411,42 +436,50 @@ export function initMusicPill(tracks = []) {
     try {
       await audio.play();
       setPlayButtonState(true);
-      if (statusEl) statusEl.textContent = 'Sedang diputar';
+      if (statusEl) statusEl.textContent = "Lagi muter ♪";
     } catch {
       switchToFallbackSynth(true);
     }
   };
 
-  audio.addEventListener('loadedmetadata', () => {
-    if (mode === 'audio') updateProgressUI(audio.currentTime, audio.duration);
+  audio.addEventListener("loadedmetadata", () => {
+    if (mode === "audio") updateProgressUI(audio.currentTime, audio.duration);
   });
 
-  audio.addEventListener('timeupdate', () => {
-    if (mode === 'audio') updateProgressUI(audio.currentTime, audio.duration);
+  audio.addEventListener("timeupdate", () => {
+    if (mode === "audio") updateProgressUI(audio.currentTime, audio.duration);
   });
 
-  audio.addEventListener('ended', () => {
-    if (mode !== 'audio') return;
+  audio.addEventListener("ended", () => {
+    if (mode !== "audio") return;
     if (tracks.length > 1) {
       loadTrack(currentIndex + 1, true);
     } else {
       audio.currentTime = 0;
       setPlayButtonState(false);
-      if (statusEl) statusEl.textContent = 'Selesai diputar';
+      if (statusEl) statusEl.textContent = "Udah selesai ♪";
     }
   });
 
-  playBtn.addEventListener('click', () => togglePlayback());
+  playBtn.addEventListener("click", () => togglePlayback());
   if (miniPlayBtn) {
-    miniPlayBtn.addEventListener('click', () => togglePlayback());
+    miniPlayBtn.addEventListener("click", () => togglePlayback());
+  }
+  const introStartBtn = document.getElementById("intro-start-btn");
+  if (introStartBtn) {
+    introStartBtn.addEventListener("click", () => togglePlayback(true));
   }
 
   const restartOrStep = (delta) => {
     if (tracks.length <= 1) {
-      if (mode === 'youtube' && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+      if (
+        mode === "youtube" &&
+        ytPlayer &&
+        typeof ytPlayer.seekTo === "function"
+      ) {
         ytPlayer.seekTo(0, true);
         updateProgressUI(0, ytPlayer.getDuration() || 0);
-      } else if (mode === 'fallback') {
+      } else if (mode === "fallback") {
         synth.seek(0);
         updateProgressUI(0, synth.duration);
       } else {
@@ -458,19 +491,23 @@ export function initMusicPill(tracks = []) {
     loadTrack(currentIndex + delta, wasPlaying);
   };
 
-  if (prevBtn) prevBtn.addEventListener('click', () => restartOrStep(-1));
-  if (nextBtn) nextBtn.addEventListener('click', () => restartOrStep(1));
+  if (prevBtn) prevBtn.addEventListener("click", () => restartOrStep(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => restartOrStep(1));
 
   if (progressBar) {
     const seekToRatio = (ratio) => {
       const clamped = Math.max(0, Math.min(1, ratio));
-      if (mode === 'youtube' && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+      if (
+        mode === "youtube" &&
+        ytPlayer &&
+        typeof ytPlayer.getDuration === "function"
+      ) {
         const dur = ytPlayer.getDuration() || 0;
         if (dur > 0) {
           ytPlayer.seekTo(clamped * dur, true);
           updateProgressUI(clamped * dur, dur);
         }
-      } else if (mode === 'fallback') {
+      } else if (mode === "fallback") {
         synth.seek(clamped);
         updateProgressUI(synth.currentTime, synth.duration);
       } else if (Number.isFinite(audio.duration) && audio.duration > 0) {
@@ -479,19 +516,24 @@ export function initMusicPill(tracks = []) {
       }
     };
 
-    progressBar.addEventListener('click', (e) => {
+    progressBar.addEventListener("click", (e) => {
       const rect = progressBar.getBoundingClientRect();
       seekToRatio((e.clientX - rect.left) / rect.width);
     });
 
-    progressBar.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    progressBar.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
-      const delta = e.key === 'ArrowRight' ? 5 : -5;
-      if (mode === 'youtube' && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+      const delta = e.key === "ArrowRight" ? 5 : -5;
+      if (
+        mode === "youtube" &&
+        ytPlayer &&
+        typeof ytPlayer.getDuration === "function"
+      ) {
         const dur = ytPlayer.getDuration() || 0;
-        if (dur > 0) seekToRatio(((ytPlayer.getCurrentTime() || 0) + delta) / dur);
-      } else if (mode === 'fallback') {
+        if (dur > 0)
+          seekToRatio(((ytPlayer.getCurrentTime() || 0) + delta) / dur);
+      } else if (mode === "fallback") {
         seekToRatio((synth.currentTime + delta) / synth.duration);
       } else if (Number.isFinite(audio.duration) && audio.duration > 0) {
         seekToRatio((audio.currentTime + delta) / audio.duration);
@@ -499,12 +541,12 @@ export function initMusicPill(tracks = []) {
     });
   }
 
-  window.addEventListener('resize', updateTitleMarquee);
+  window.addEventListener("resize", updateTitleMarquee);
   loadTrack(0, false);
 }
 
 export function initPeelStickers() {
-  const buttons = document.querySelectorAll('.peel-sticker__btn');
+  const buttons = document.querySelectorAll(".peel-sticker__btn");
 
   buttons.forEach((btn) => {
     let offsetX = 0;
@@ -517,16 +559,16 @@ export function initPeelStickers() {
       btn.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale}) rotate(${tilt}deg)`;
     };
 
-    btn.addEventListener('pointerdown', (e) => {
+    btn.addEventListener("pointerdown", (e) => {
       dragging = true;
       startX = e.clientX - offsetX;
       startY = e.clientY - offsetY;
-      btn.classList.add('is-dragging');
+      btn.classList.add("is-dragging");
       btn.setPointerCapture(e.pointerId);
       applyTransform(1.08, 6);
     });
 
-    btn.addEventListener('pointermove', (e) => {
+    btn.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       offsetX = e.clientX - startX;
       offsetY = e.clientY - startY;
@@ -536,19 +578,19 @@ export function initPeelStickers() {
     const stopDrag = () => {
       if (!dragging) return;
       dragging = false;
-      btn.classList.remove('is-dragging');
-      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove("is-dragging");
+      btn.setAttribute("aria-pressed", "true");
       applyTransform(1, 0);
     };
 
-    btn.addEventListener('pointerup', stopDrag);
-    btn.addEventListener('pointercancel', stopDrag);
+    btn.addEventListener("pointerup", stopDrag);
+    btn.addEventListener("pointercancel", stopDrag);
 
-    btn.addEventListener('keydown', (e) => {
-      if (e.key === ' ' || e.key === 'Enter') {
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
-        const pressed = btn.getAttribute('aria-pressed') === 'true';
-        btn.setAttribute('aria-pressed', String(!pressed));
+        const pressed = btn.getAttribute("aria-pressed") === "true";
+        btn.setAttribute("aria-pressed", String(!pressed));
         offsetX = pressed ? 0 : 18;
         offsetY = pressed ? 0 : -12;
         applyTransform(pressed ? 1 : 1.06, pressed ? 0 : 8);
@@ -558,7 +600,7 @@ export function initPeelStickers() {
 }
 
 export function initScrapbookDrag() {
-  const cards = document.querySelectorAll('.scrapbook-polaroid');
+  const cards = document.querySelectorAll(".scrapbook-polaroid");
   if (!cards.length) return;
 
   let highestZ = 30;
@@ -575,18 +617,18 @@ export function initScrapbookDrag() {
       card.style.transform = `translate3d(calc(-50% + ${dx}px), calc(-50% + ${dy}px), 0) rotate(${rot}deg) scale(${scale})`;
     };
 
-    card.addEventListener('pointerdown', (e) => {
+    card.addEventListener("pointerdown", (e) => {
       dragging = true;
       highestZ += 1;
       card.style.zIndex = String(highestZ);
       startX = e.clientX - dx;
       startY = e.clientY - dy;
-      card.classList.add('is-dragging');
+      card.classList.add("is-dragging");
       card.setPointerCapture(e.pointerId);
       applyPos(1.04);
     });
 
-    card.addEventListener('pointermove', (e) => {
+    card.addEventListener("pointermove", (e) => {
       if (!dragging) return;
       dx = e.clientX - startX;
       dy = e.clientY - startY;
@@ -596,19 +638,19 @@ export function initScrapbookDrag() {
     const stopDrag = () => {
       if (!dragging) return;
       dragging = false;
-      card.classList.remove('is-dragging');
+      card.classList.remove("is-dragging");
       applyPos(1);
     };
 
-    card.addEventListener('pointerup', stopDrag);
-    card.addEventListener('pointercancel', stopDrag);
+    card.addEventListener("pointerup", stopDrag);
+    card.addEventListener("pointercancel", stopDrag);
 
-    card.addEventListener('keydown', (e) => {
+    card.addEventListener("keydown", (e) => {
       const step = 28;
-      if (e.key === 'ArrowLeft') dx -= step;
-      else if (e.key === 'ArrowRight') dx += step;
-      else if (e.key === 'ArrowUp') dy -= step;
-      else if (e.key === 'ArrowDown') dy += step;
+      if (e.key === "ArrowLeft") dx -= step;
+      else if (e.key === "ArrowRight") dx += step;
+      else if (e.key === "ArrowUp") dy -= step;
+      else if (e.key === "ArrowDown") dy += step;
       else return;
 
       e.preventDefault();
@@ -620,89 +662,147 @@ export function initScrapbookDrag() {
 }
 
 export function initFlipCards() {
-  const cards = document.querySelectorAll('.flip-card');
+  const cards = document.querySelectorAll(".flip-card");
   cards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const flipped = card.classList.toggle('is-flipped');
-      card.setAttribute('aria-pressed', String(flipped));
+    card.addEventListener("click", () => {
+      const flipped = card.classList.toggle("is-flipped");
+      card.setAttribute("aria-pressed", String(flipped));
     });
   });
 }
 
 export function initViewRouter() {
-  const sections = Array.from(document.querySelectorAll('[data-view]'));
-  const miniPill = document.getElementById('mini-music-pill');
+  const sections = Array.from(document.querySelectorAll("[data-view]"));
+  const miniPill = document.getElementById("mini-music-pill");
   if (!sections.length) return;
 
   const hashToView = {
-    '#beranda': 'birthday-wall',
-    '#memories': 'scrapbook',
-    '#wishes': 'flip-cards',
-    '#letter': 'birthday-letter',
-    '#finale': 'twilight-finale',
-    '#secret': 'secret-vault',
+    "#intro": "intro-gate",
+    "#beranda": "birthday-wall",
+    "#memories": "scrapbook",
+    "#wishes": "flip-cards",
+    "#letter": "birthday-letter",
+    "#finale": "twilight-finale",
+    "#secret": "secret-vault",
   };
 
   const viewToHash = Object.fromEntries(
-    Object.entries(hashToView).map(([hash, view]) => [view, hash])
+    Object.entries(hashToView)
+      .filter(([, view]) => view !== "intro-gate")
+      .map(([hash, view]) => [view, hash]),
   );
 
   const viewBgMap = {
-    'birthday-wall': 'var(--bg-sec-01)',
-    scrapbook: 'var(--bg-sec-02)',
-    'flip-cards': 'var(--bg-sec-03)',
-    'birthday-letter': 'var(--bg-sec-04)',
-    'twilight-finale': 'var(--bg-sec-05)',
-    'secret-vault': 'var(--bg-sec-02)',
+    "intro-gate": "var(--bg-sec-01)",
+    "birthday-wall": "var(--bg-sec-01)",
+    scrapbook: "var(--bg-sec-02)",
+    "flip-cards": "var(--bg-sec-03)",
+    "birthday-letter": "var(--bg-sec-04)",
+    "twilight-finale": "var(--bg-sec-05)",
+    "secret-vault": "var(--bg-sec-02)",
   };
 
-  const showView = (viewId, updateHash = true) => {
-    const targetSection = sections.find((sec) => sec.dataset.view === viewId) || sections[0];
-    const resolvedId = targetSection.dataset.view;
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  let transitionTimer = null;
+  let currentViewId = null;
 
+  const activateView = (targetSection, resolvedId) => {
     sections.forEach((sec) => {
       const isMatch = sec === targetSection;
       sec.hidden = !isMatch;
-      sec.classList.toggle('is-active', isMatch);
-      sec.classList.remove('is-entering');
+      sec.classList.remove("is-leaving", "is-entering");
+      sec.classList.toggle("is-active", isMatch);
       if (isMatch) {
         void sec.offsetWidth;
-        sec.classList.add('is-entering');
+        sec.classList.add("is-entering");
       }
     });
 
-    document.body.style.backgroundColor = viewBgMap[resolvedId] || 'var(--bg-sec-01)';
+    currentViewId = resolvedId;
 
     if (miniPill) {
-      miniPill.hidden = resolvedId === 'birthday-wall';
+      miniPill.hidden =
+        resolvedId === "intro-gate" || resolvedId === "birthday-wall";
     }
 
-    if (updateHash && viewToHash[resolvedId] && window.location.hash !== viewToHash[resolvedId]) {
-      history.pushState(null, '', viewToHash[resolvedId]);
-    }
-
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    window.dispatchEvent(new CustomEvent('viewchange', { detail: { viewId: resolvedId } }));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    window.dispatchEvent(
+      new CustomEvent("viewchange", { detail: { viewId: resolvedId } }),
+    );
   };
 
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-nav-target]');
+  const showView = (viewId, updateHash = true, animate = true) => {
+    const targetSection =
+      sections.find((sec) => sec.dataset.view === viewId) || sections[0];
+    const resolvedId = targetSection.dataset.view;
+
+    if (transitionTimer) {
+      window.clearTimeout(transitionTimer);
+      transitionTimer = null;
+    }
+
+    if (resolvedId === currentViewId && !targetSection.hidden) {
+      return;
+    }
+
+    document.body.style.backgroundColor =
+      viewBgMap[resolvedId] || "var(--bg-sec-01)";
+
+    if (
+      updateHash &&
+      viewToHash[resolvedId] &&
+      window.location.hash !== viewToHash[resolvedId]
+    ) {
+      history.pushState(null, "", viewToHash[resolvedId]);
+    }
+
+    const outgoingSection = sections.find((sec) => !sec.hidden);
+    if (
+      !animate ||
+      prefersReduced ||
+      !outgoingSection ||
+      outgoingSection === targetSection
+    ) {
+      activateView(targetSection, resolvedId);
+      return;
+    }
+
+    sections.forEach((sec) => {
+      if (sec !== outgoingSection) {
+        sec.hidden = true;
+        sec.classList.remove("is-active", "is-leaving", "is-entering");
+      }
+    });
+
+    outgoingSection.classList.remove("is-entering");
+    outgoingSection.classList.add("is-leaving");
+
+    transitionTimer = window.setTimeout(() => {
+      transitionTimer = null;
+      activateView(targetSection, resolvedId);
+    }, 180);
+  };
+
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-nav-target]");
     if (!trigger) return;
-    const nextView = trigger.getAttribute('data-nav-target');
+    const nextView = trigger.getAttribute("data-nav-target");
     if (nextView) {
-      showView(nextView, true);
+      showView(nextView, true, true);
     }
   });
 
-  window.addEventListener('hashchange', () => {
-    const fromHash = hashToView[window.location.hash] || 'birthday-wall';
-    showView(fromHash, false);
+  window.addEventListener("hashchange", () => {
+    const fromHash = hashToView[window.location.hash] || "intro-gate";
+    showView(fromHash, false, true);
   });
 
-  const initialView = hashToView[window.location.hash] || 'birthday-wall';
-  showView(initialView, false);
+  const initialView = hashToView[window.location.hash] || "intro-gate";
+  showView(initialView, false, false);
 }
 
 export function initInteractions() {
-  // Section 02, 03, 05 interactions ditambahkan bertahap di Phase 4
+  // Section 02, 03, 05 interactions ditambahkan bertahap
 }

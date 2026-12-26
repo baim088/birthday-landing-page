@@ -51,7 +51,7 @@ export function initScrollLetterReveal() {
     words.forEach((w) => w.classList.remove('is-revealed'));
     if (signOff) signOff.classList.remove('is-revealed');
 
-    const stepMs = 45;
+    const stepMs = 36;
     words.forEach((wordEl, idx) => {
       const id = window.setTimeout(() => {
         wordEl.classList.add('is-revealed');
