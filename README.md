@@ -1,6 +1,8 @@
 # Interactive Birthday Landing Page
 
-![Preview Halaman Beranda](docs/preview.png)
+> **Live Demo:** [https://demo-bday.vercel.app](https://demo-bday.vercel.app)
+
+[![Preview Halaman Beranda](docs/preview.png)](https://demo-bday.vercel.app)
 
 Template website ucapan ulang tahun interaktif berbasis **HTML5, CSS3 modular, dan Vanilla JavaScript (ES6+)** tanpa framework maupun proses build. Seluruh konten (nama, foto, lagu, doa, surat, hingga undangan) cukup diubah dari satu file konfigurasi sehingga mudah dikustomisasi dan siap langsung di-deploy ke **Vercel**.
 
@@ -50,7 +52,7 @@ Semua pengaturan konten utama dipusatkan agar kamu tidak perlu repot mengedit ba
 | **Nama, ucapan, surat, daftar foto, stiker, & undangan** | `js/config.js` | Edit objek `SITE_CONFIG` (`meta`, `intro`, `hero`, `scrapbook`, `flipCards`, `letter`, `finale`, `secret`, `invite`). |
 | **Foto & ilustrasi** | `assets/images/` | Simpan fotomu di folder ini, lalu perbarui path `src` di `js/config.js` (bawaan menggunakan SVG placeholder di `assets/images/placeholders/`). |
 | **Lagu latar (`.mp3`)** | `assets/music/` & `js/config.js` | Taruh file MP3 (misal `happy-birthday.mp3`) di `assets/music/`, lalu isi `music.tracks[0].src` di `js/config.js`. Jika dikosongkan (`""`), pemutar musik otomatis memakai nada melodi pratinjau bawaan browser. |
-| **Warna, font, & gaya visual** | `css/variables.css` | Ubah palet warna, jenis font, *shadow*, atau durasi animasi lewat CSS Variables. |
+| **Warna, font, & gaya visual** | `css/variables.css` | Tema bawaan menggunakan palet **Warm Butter & Sage**. Ubah token warna (termasuk intro, amplop, stiker, & konfeti), jenis font, *shadow*, atau durasi animasi langsung dari satu file ini. |
 
 > **Tips:** Untuk membuka halaman undangan secara langsung saat menguji, klik tombol **"Buka undangan spesial ✨"** di akhir halaman (`#twilight-finale`) atau akses `invite.html` (`/invite` saat sudah di-deploy di Vercel).
 
