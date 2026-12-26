@@ -61,10 +61,14 @@ function createPolaroidCard(
 }
 
 function createStickerNode(label, modifierClass, variantIndex = 0) {
+  const rootStyles = getComputedStyle(document.documentElement);
+  const readVar = (name, fallback) =>
+    rootStyles.getPropertyValue(name).trim() || fallback;
+  const stroke = readVar("--sticker-stroke", "#FFFDF8");
   const palettes = [
-    { fill: "#F4B8D4", stroke: "#FFFDFB" },
-    { fill: "#DFC3F2", stroke: "#FFFDFB" },
-    { fill: "#FCE3EE", stroke: "#FFFDFB" },
+    { fill: readVar("--sticker-fill-1", "#DCE5CC"), stroke },
+    { fill: readVar("--sticker-fill-2", "#F1E3C2"), stroke },
+    { fill: readVar("--sticker-fill-3", "#EBF0E1"), stroke },
   ];
   const palette = palettes[variantIndex % palettes.length];
 

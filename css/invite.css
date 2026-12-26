@@ -21,10 +21,10 @@ body {
   font-family: 'Plus Jakarta Sans', var(--font-sans);
   color: var(--color-text-primary);
   background:
-    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
-    radial-gradient(circle at 86% 18%, rgba(244, 184, 212, 0.56) 0%, transparent 48%),
-    radial-gradient(circle at 20% 88%, rgba(249, 198, 224, 0.58) 0%, transparent 48%),
-    linear-gradient(155deg, #fff6fb 0%, #fdeaf4 52%, #fad9ea 100%);
+    radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.92) 0%, transparent 45%),
+    radial-gradient(circle at 86% 18%, rgba(220, 229, 204, 0.62) 0%, transparent 48%),
+    radial-gradient(circle at 20% 88%, rgba(241, 227, 194, 0.58) 0%, transparent 48%),
+    linear-gradient(155deg, #fffdf8 0%, #f9f5e9 52%, #edf2e3 100%);
 }
 
 button,
@@ -65,15 +65,15 @@ a {
   gap: 6px;
   padding: 7px 14px;
   border-radius: var(--radius-button);
-  background: rgba(255, 253, 251, 0.9);
+  background: rgba(255, 253, 248, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(232, 93, 156, 0.28);
+  border: 1px solid rgba(91, 112, 82, 0.28);
   color: var(--color-text-primary);
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 6px 16px rgba(75, 29, 82, 0.08);
+  box-shadow: 0 6px 16px rgba(46, 53, 43, 0.08);
   transition: transform 0.22s var(--ease-out-expo), background-color 0.2s ease;
 }
 
@@ -135,7 +135,7 @@ a {
   width: 48px;
   height: 15px;
   transform: translateX(-50%) rotate(-4deg);
-  background: rgba(244, 184, 212, 0.72);
+  background: var(--surface-tape);
   border-radius: 2px;
 }
 
@@ -144,7 +144,7 @@ a {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 2px;
-  background: #fce3ee;
+  background: var(--surface-photo-bg);
 }
 
 .ask-polaroid__photo img {
@@ -160,7 +160,7 @@ a {
   font-weight: 700;
   letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: #c94180;
+  color: var(--color-accent-plum);
 }
 
 .ask-title {
@@ -177,7 +177,7 @@ a {
   margin: 0;
   font-family: var(--font-hand);
   font-size: clamp(21px, 3vw, 26px);
-  color: rgba(75, 29, 82, 0.76);
+  color: var(--color-text-muted);
   line-height: 1.2;
 }
 
@@ -210,9 +210,9 @@ a {
   padding: 12px 28px;
   font-size: 15px;
   font-weight: 700;
-  color: #fffafd;
-  background: linear-gradient(135deg, #f26ca8 0%, #df498d 100%);
-  box-shadow: 0 12px 26px rgba(223, 73, 141, 0.34);
+  color: #fffdf8;
+  background: linear-gradient(135deg, var(--color-accent-plum) 0%, var(--color-accent-strong) 100%);
+  box-shadow: 0 12px 26px rgba(67, 85, 60, 0.30);
 }
 
 .ask-btn--no {
@@ -222,15 +222,15 @@ a {
   padding: 10px 18px;
   font-size: 13px;
   font-weight: 600;
-  color: #8b3b6a;
-  background: rgba(255, 253, 251, 0.92);
-  border: 1.5px solid rgba(232, 93, 156, 0.34);
-  box-shadow: 0 6px 14px rgba(75, 29, 82, 0.08);
+  color: var(--color-accent-strong);
+  background: rgba(255, 253, 248, 0.94);
+  border: 1.5px solid rgba(91, 112, 82, 0.32);
+  box-shadow: 0 6px 14px rgba(46, 53, 43, 0.08);
   white-space: nowrap;
 }
 
 /* ==========================================================================
-   Stage 2: Reference Pink Ornamental Card + Paket B + Gaya 1 "21"
+   Stage 2: Warm Butter & Sage Ornamental Card
    ========================================================================== */
 
 .invite-card {
@@ -239,13 +239,13 @@ a {
   max-width: 540px;
   border-radius: 14px;
   background:
-    radial-gradient(circle at 12% 10%, rgba(246, 198, 222, 0.45) 0%, transparent 45%),
-    radial-gradient(circle at 88% 88%, rgba(244, 178, 210, 0.42) 0%, transparent 46%),
-    linear-gradient(168deg, #fffbfd 0%, #fdf2f7 56%, #fce6f1 100%);
+    radial-gradient(circle at 12% 10%, rgba(220, 229, 204, 0.48) 0%, transparent 45%),
+    radial-gradient(circle at 88% 88%, rgba(241, 227, 194, 0.46) 0%, transparent 46%),
+    linear-gradient(168deg, #fffefb 0%, #faf6eb 56%, #f0f4e6 100%);
   box-shadow:
-    0 24px 58px rgba(155, 47, 102, 0.16),
-    0 4px 14px rgba(75, 29, 82, 0.07);
-  border: 1px solid rgba(226, 138, 179, 0.32);
+    0 24px 58px rgba(67, 85, 60, 0.14),
+    0 4px 14px rgba(46, 53, 43, 0.07);
+  border: 1px solid rgba(152, 174, 138, 0.34);
   overflow: visible;
   padding: 16px;
 }
@@ -264,7 +264,7 @@ a {
   left: -14px;
   width: 185px;
   height: 170px;
-  background: radial-gradient(circle, rgba(246, 190, 218, 0.62) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(220, 229, 204, 0.64) 0%, transparent 72%);
 }
 
 .invite-card__wash--tr {
@@ -272,7 +272,7 @@ a {
   right: -12px;
   width: 165px;
   height: 160px;
-  background: radial-gradient(circle, rgba(242, 168, 204, 0.56) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(241, 227, 194, 0.6) 0%, transparent 72%);
 }
 
 .invite-card__wash--bl {
@@ -280,7 +280,7 @@ a {
   left: -10px;
   width: 170px;
   height: 155px;
-  background: radial-gradient(circle, rgba(245, 184, 214, 0.56) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(235, 225, 194, 0.56) 0%, transparent 72%);
 }
 
 .invite-card__wash--br {
@@ -288,7 +288,7 @@ a {
   right: -10px;
   width: 185px;
   height: 165px;
-  background: radial-gradient(circle, rgba(244, 172, 208, 0.52) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(203, 218, 184, 0.55) 0%, transparent 72%);
 }
 
 /* Delicate watercolor confetti dots scattered along borders */
@@ -299,19 +299,19 @@ a {
   z-index: 1;
   border-radius: 14px;
   background-image:
-    radial-gradient(circle at 12% 18%, rgba(226, 118, 170, 0.34) 0 2.5px, transparent 3px),
-    radial-gradient(circle at 86% 24%, rgba(226, 118, 170, 0.36) 0 3px, transparent 3.5px),
-    radial-gradient(circle at 92% 48%, rgba(235, 152, 192, 0.42) 0 2.5px, transparent 3px),
-    radial-gradient(circle at 8% 74%, rgba(226, 118, 170, 0.34) 0 3px, transparent 3.5px),
-    radial-gradient(circle at 84% 78%, rgba(235, 152, 192, 0.38) 0 2.5px, transparent 3px),
-    radial-gradient(circle at 22% 91%, rgba(226, 118, 170, 0.32) 0 2px, transparent 2.5px);
+    radial-gradient(circle at 12% 18%, rgba(91, 112, 82, 0.28) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 86% 24%, rgba(212, 163, 89, 0.34) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 92% 48%, rgba(140, 166, 126, 0.38) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 8% 74%, rgba(91, 112, 82, 0.28) 0 3px, transparent 3.5px),
+    radial-gradient(circle at 84% 78%, rgba(212, 163, 89, 0.32) 0 2.5px, transparent 3px),
+    radial-gradient(circle at 22% 91%, rgba(140, 166, 126, 0.32) 0 2px, transparent 2.5px);
 }
 
-/* Double Rose-Pink Frame + Exact Stepped Fretwork Corners */
+/* Double Sage Frame + Exact Stepped Fretwork Corners */
 .invite-card__frame {
   position: absolute;
   inset: 14px;
-  border: 1.4px solid rgba(209, 94, 147, 0.55);
+  border: 1.4px solid rgba(91, 112, 82, 0.48);
   border-radius: 2px;
   pointer-events: none;
   z-index: 2;
@@ -321,7 +321,7 @@ a {
   content: '';
   position: absolute;
   inset: 5px;
-  border: 1px solid rgba(226, 138, 179, 0.38);
+  border: 1px solid rgba(148, 170, 134, 0.38);
 }
 
 .frame-fret {
@@ -381,7 +381,7 @@ a {
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: rgba(232, 93, 156, 0.08);
+  color: rgba(91, 112, 82, 0.08);
   pointer-events: none;
   user-select: none;
   z-index: 1;
@@ -413,7 +413,7 @@ a {
 .invite-eyebrow-line {
   flex: 1;
   height: 1px;
-  background: rgba(209, 94, 147, 0.5);
+  background: rgba(91, 112, 82, 0.45);
 }
 
 .invite-card__eyebrow {
@@ -422,7 +422,7 @@ a {
   font-weight: 600;
   letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: rgba(75, 29, 82, 0.78);
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 
@@ -460,7 +460,7 @@ a {
   line-height: 1.45;
   padding: 2px 10px 0.28em;
   margin-bottom: -0.24em;
-  background: linear-gradient(135deg, #e35a99 0%, #b83d82 100%);
+  background: linear-gradient(135deg, #6b8562 0%, #43553c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -474,7 +474,7 @@ a {
   padding: 0 4px 0.14em;
   margin-bottom: -0.1em;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #4b1d52 0%, #9b2f6e 55%, #e35a99 100%);
+  background: linear-gradient(135deg, #2e352b 0%, #4a5d46 55%, #7c966f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -486,7 +486,7 @@ a {
   font-weight: 700;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #7c3068;
+  color: var(--color-accent-strong);
 }
 
 /* Cutout Placed Cleanly to the Right of the Title */
@@ -503,7 +503,7 @@ a {
   position: absolute;
   inset: 14% 6% 6%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(244, 184, 212, 0.62) 0%, transparent 72%);
+  background: radial-gradient(circle, rgba(220, 229, 204, 0.7) 0%, transparent 72%);
   filter: blur(12px);
   z-index: -1;
 }
@@ -514,7 +514,7 @@ a {
   display: block;
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
   mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
-  filter: drop-shadow(0 6px 14px rgba(75, 29, 82, 0.14));
+  filter: drop-shadow(0 6px 14px rgba(46, 53, 43, 0.14));
 }
 
 .invite-divider {
@@ -527,7 +527,7 @@ a {
 .invite-divider__line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(209, 94, 147, 0.52), transparent);
+  background: linear-gradient(90deg, transparent, rgba(91, 112, 82, 0.48), transparent);
 }
 
 .invite-card__body {
@@ -537,7 +537,7 @@ a {
   gap: 7px;
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(75, 29, 82, 0.9);
+  color: rgba(46, 53, 43, 0.88);
 }
 
 .invite-card__body p {
@@ -570,7 +570,7 @@ a {
   top: 8%;
   bottom: 8%;
   width: 1px;
-  background: rgba(209, 94, 147, 0.42);
+  background: rgba(91, 112, 82, 0.35);
 }
 
 .invite-detail-col__icon {
@@ -582,7 +582,7 @@ a {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #b53874;
+  color: var(--color-accent-plum);
 }
 
 .invite-detail-col__value {
@@ -599,9 +599,9 @@ a {
   margin-top: 3px;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(244, 184, 212, 0.48);
-  border: 1px solid rgba(220, 91, 151, 0.38);
-  color: #8f2258;
+  background: rgba(220, 229, 204, 0.62);
+  border: 1px solid rgba(91, 112, 82, 0.36);
+  color: var(--color-accent-strong);
   font-size: 10.5px;
   font-weight: 700;
   text-decoration: none;
@@ -610,7 +610,7 @@ a {
 }
 
 .invite-maps-btn:hover {
-  background: #f4b8d4;
+  background: var(--color-accent-rose);
   transform: translateY(-1px);
 }
 
@@ -632,11 +632,11 @@ a {
   max-width: calc(100vw - 28px);
   padding: 7px 11px 7px 7px;
   border-radius: 999px;
-  background: rgba(94, 39, 95, 0.92);
+  background: rgba(53, 69, 52, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  box-shadow: 0 10px 28px rgba(34, 19, 45, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 10px 28px rgba(27, 36, 27, 0.28);
   color: var(--color-finale-primary);
   font-family: var(--font-ui);
 }
@@ -662,7 +662,7 @@ a {
 .mini-music-pill__label {
   font-size: 11.5px;
   font-weight: 500;
-  color: rgba(255, 234, 244, 0.92);
+  color: rgba(250, 245, 232, 0.92);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

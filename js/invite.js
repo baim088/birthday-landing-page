@@ -119,7 +119,16 @@ function launchConfetti(count = 65) {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
-  const colors = ['#F4B8D4', '#E85D9C', '#DFC3F2', '#FFE1EF', '#9B4D96'];
+  const rootStyles = getComputedStyle(document.documentElement);
+  const readVar = (name, fallback) =>
+    rootStyles.getPropertyValue(name).trim() || fallback;
+  const colors = [
+    readVar('--confetti-1', '#DCE5CC'),
+    readVar('--confetti-2', '#5B7052'),
+    readVar('--confetti-3', '#EFE2BF'),
+    readVar('--confetti-4', '#D4A359'),
+    readVar('--confetti-5', '#354534'),
+  ];
   const pieces = Array.from({ length: count }, () => ({
     x: Math.random() * canvas.width,
     y: -20 - Math.random() * 140,

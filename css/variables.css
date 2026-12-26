@@ -1,31 +1,70 @@
 /* ==========================================================================
    Design Tokens & CSS Variables — Interactive Birthday Landing Page
-   Referensi: DESIGN.md
+   Tema Bawaan: Warm Butter & Sage (ubah file ini untuk mengganti palet warna)
    ========================================================================== */
 
 :root {
   /* Core Brand & Text Tokens */
-  --color-text-primary: #4B1D52;
-  --color-text-muted: rgba(75, 29, 82, 0.72);
-  --color-accent-rose: #F4B8D4;
-  --color-accent-rose-hover: #EFA3C6;
-  --color-accent-plum: #9B4D96;
-  --color-flip-back: #F3D5EA;
-  --color-music-pill: #5E275F;
-  --color-dark-bg: #22132D;
-  --color-finale-primary: #FFEAF4;
-  --color-finale-secondary: #DFC3F2;
+  --color-text-primary: #2E352B;
+  --color-text-muted: rgba(46, 53, 43, 0.72);
+  --color-accent-rose: #DCE5CC;
+  --color-accent-rose-hover: #CAD8B4;
+  --color-accent-plum: #5B7052;
+  --color-accent-strong: #43553C;
+  --color-accent-warm: #D4A359;
+  --color-flip-back: #E6EDDA;
+  --color-music-pill: #354534;
+  --color-dark-bg: #1B241B;
+  --color-finale-primary: #FAF5E8;
+  --color-finale-secondary: #C8D6BA;
 
   /* Section Backgrounds & Surfaces */
-  --bg-sec-01: #FDF0F6;
-  --bg-sec-02: #F1E8FB;
-  --bg-sec-03: #FDF0F6;
-  --bg-sec-04: #F6EEFA;
-  --bg-sec-05: #22132D;
-  --surface-paper: #FFFDFB;
-  --surface-tape: rgba(217, 191, 230, 0.72);
+  --bg-sec-01: #FBF7EE;
+  --bg-sec-02: #F2F4EC;
+  --bg-sec-03: #FBF7EE;
+  --bg-sec-04: #F6F1E5;
+  --bg-sec-05: #1B241B;
+  --surface-paper: #FFFDF8;
+  --surface-photo-bg: #EFECE0;
+  --surface-tape: rgba(212, 222, 194, 0.82);
   --surface-clothespin: #C4A484;
-  --color-clothesline: rgba(223, 195, 242, 0.45);
+  --color-clothesline: rgba(200, 214, 186, 0.48);
+
+  /* Intro Gate & Envelope Accents */
+  --bg-intro-start: #FFFDF8;
+  --bg-intro-end: #F3ECDA;
+  --bg-seal-start: #FFFFFF;
+  --bg-seal-mid: #F6F1DF;
+  --bg-seal-end: #E4DCC2;
+  --color-seal-border: rgba(91, 112, 82, 0.34);
+  --color-seal-shadow: rgba(91, 112, 82, 0.22);
+  --color-seal-shadow-hover: rgba(91, 112, 82, 0.32);
+
+  /* Envelope Layers */
+  --envelope-back-start: #D3DEC3;
+  --envelope-back-end: #DFE7D2;
+  --envelope-fold-left-start: #ECEFE4;
+  --envelope-fold-left-end: #DFE6D3;
+  --envelope-fold-right-start: #E8EDE0;
+  --envelope-fold-right-end: #DCE4CE;
+  --envelope-fold-bottom-start: #F4F6ED;
+  --envelope-fold-bottom-end: #E2E9D6;
+  --envelope-flap-start: #FAFBF5;
+  --envelope-flap-end: #E4EBD7;
+  --envelope-seal-start: #F7F0DA;
+  --envelope-seal-mid: #DCE5CC;
+  --envelope-seal-end: #B7C7A1;
+
+  /* Stickers & Confetti Palettes (Dibaca juga oleh JS) */
+  --sticker-fill-1: #DCE5CC;
+  --sticker-fill-2: #F1E3C2;
+  --sticker-fill-3: #EBF0E1;
+  --sticker-stroke: #FFFDF8;
+  --confetti-1: #DCE5CC;
+  --confetti-2: #5B7052;
+  --confetti-3: #EFE2BF;
+  --confetti-4: #D4A359;
+  --confetti-5: #354534;
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
@@ -34,12 +73,12 @@
   --font-ui: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
 
   /* Shadows & Glassmorphism */
-  --shadow-polaroid: 0 2px 4px rgba(75, 29, 82, 0.08), 0 12px 24px rgba(75, 29, 82, 0.14);
-  --shadow-polaroid-lifted: 0 12px 24px rgba(75, 29, 82, 0.16), 0 24px 44px rgba(75, 29, 82, 0.22);
-  --shadow-flip-card: 0 10px 25px rgba(75, 29, 82, 0.13);
-  --shadow-music-pill: 0 12px 40px rgba(34, 19, 45, 0.28);
-  --shadow-cutout: drop-shadow(0 14px 28px rgba(75, 29, 82, 0.16));
-  --border-music-pill: 1.2px solid rgba(255, 255, 255, 0.30);
+  --shadow-polaroid: 0 2px 4px rgba(46, 53, 43, 0.07), 0 12px 24px rgba(46, 53, 43, 0.13);
+  --shadow-polaroid-lifted: 0 12px 24px rgba(46, 53, 43, 0.15), 0 24px 44px rgba(46, 53, 43, 0.21);
+  --shadow-flip-card: 0 10px 25px rgba(46, 53, 43, 0.12);
+  --shadow-music-pill: 0 12px 40px rgba(27, 36, 27, 0.28);
+  --shadow-cutout: drop-shadow(0 14px 28px rgba(46, 53, 43, 0.15));
+  --border-music-pill: 1.2px solid rgba(255, 255, 255, 0.28);
 
   /* Container Widths */
   --container-hero: 1120px;
